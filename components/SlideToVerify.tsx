@@ -54,7 +54,7 @@ export default function SlideToVerify({
       className={`relative flex h-14 select-none items-center overflow-hidden rounded-full border px-1 transition-colors ${
         verified
           ? "border-teal-deep/40 bg-teal/15"
-          : "border-ink/20 bg-cream"
+          : "border-ink/20 bg-cream-deep"
       }`}
     >
       {/* progress fill */}

@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
 import Reveal from "./Reveal";
+import Button from "./ui/Button";
+import CountUp from "./CountUp";
 import type { GoogleRating } from "@/lib/google-reviews";
 
 function Stars() {
@@ -36,13 +37,13 @@ export default function Hero({
           </p>
           <h1
             id="hero-heading"
-            className="mt-5 font-heading text-4xl leading-tight text-brand sm:text-5xl md:text-6xl"
+            className="mt-5 font-heading text-display text-brand"
           >
             Move{" "}
             <span className="whitespace-nowrap">pain-free</span>
             {", feel strong, and thrive"}
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+          <p className="mx-auto mt-6 max-w-xl text-lead text-ink-soft">
             Supportive, personalized coaching that helps you build lasting
             strength, mobility, and confidence — so you can move well and feel
             your best for years to come.
@@ -51,22 +52,17 @@ export default function Hero({
 
         <Reveal delay={150}>
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-full rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-md transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto"
-            >
+            <Button href="#contact" size="lg" className="w-full sm:w-auto">
               Book a free consultation
-            </motion.a>
-            <motion.a
+            </Button>
+            <Button
               href="#services"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-full rounded-full border border-brand/30 px-8 py-4 text-base font-semibold text-brand transition-colors hover:border-brand hover:bg-white sm:w-auto"
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto"
             >
               See services
-            </motion.a>
+            </Button>
           </div>
 
           {googleRating ? (
@@ -77,8 +73,9 @@ export default function Hero({
               className="mt-8 flex items-center justify-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-brand"
             >
               <Stars />
-              {googleRating.rating.toFixed(1)} on Google ·{" "}
-              {googleRating.count} review{googleRating.count === 1 ? "" : "s"}
+              <CountUp to={googleRating.rating} decimals={1} /> on Google ·{" "}
+              <CountUp to={googleRating.count} /> review
+              {googleRating.count === 1 ? "" : "s"}
             </a>
           ) : (
             /* Shown until Google reviews are connected via

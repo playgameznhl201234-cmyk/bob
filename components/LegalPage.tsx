@@ -15,7 +15,7 @@ export default function LegalPage({
 }) {
   return (
     <>
-      <header className="border-b border-ink/10 bg-cream">
+      <header className="border-b border-line bg-cream">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
           <Link href="/" aria-label="PainFreeDiana — back to home">
             <Logo />
@@ -37,7 +37,7 @@ export default function LegalPage({
           {children}
         </div>
       </main>
-      <footer className="border-t border-ink/10 bg-cream">
+      <footer className="border-t border-line bg-cream">
         <div className="mx-auto max-w-3xl px-4 py-8 text-center text-xs text-ink-soft sm:px-6">
           © {new Date().getFullYear()} {siteConfig.businessName} ·{" "}
           {siteConfig.trainerName} · {siteConfig.location} · All rights

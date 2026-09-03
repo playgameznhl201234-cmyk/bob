@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import Button from "./ui/Button";
 
 /**
  * Mobile-only "Book a free consultation" bar pinned to the bottom of the
@@ -51,15 +52,12 @@ export default function StickyBookBar() {
           animate={{ y: 0 }}
           exit={{ y: 96 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 px-3 pt-3 backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-3 pt-3 backdrop-blur-md md:hidden"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
-          <a
-            href="#contact"
-            className="block rounded-full bg-brand px-6 py-3.5 text-center text-base font-semibold text-white shadow-lg transition-colors hover:bg-brand-deep"
-          >
+          <Button href="#contact" className="w-full shadow-float">
             Book a free consultation
-          </a>
+          </Button>
         </motion.div>
       )}
     </AnimatePresence>

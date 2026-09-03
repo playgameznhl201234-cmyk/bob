@@ -52,7 +52,7 @@ export default function ConsultPopup() {
           transition={{ type: "spring", stiffness: 260, damping: 24 }}
           role="dialog"
           aria-label="Book a free consultation"
-          className="fixed bottom-6 right-6 z-40 hidden w-80 rounded-2xl border border-ink/10 bg-white p-6 shadow-xl md:block"
+          className="fixed bottom-6 right-6 z-40 hidden w-80 rounded-2xl border border-line bg-white p-6 shadow-xl md:block"
         >
           <button
             type="button"
@@ -91,7 +91,7 @@ export default function ConsultPopup() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={dismiss}
-            className="mt-4 block rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-deep"
+            className="mt-4 block rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-deep"
           >
             Book my free consultation
           </motion.a>

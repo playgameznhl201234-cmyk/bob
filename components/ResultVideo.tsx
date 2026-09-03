@@ -31,7 +31,7 @@ export default function ResultVideo({
   }
 
   return (
-    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-ink/10 bg-brand-ink shadow-sm">
+    <div className="lift relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-line bg-brand-ink shadow-card">
       <video
         ref={videoRef}
         src={src}
@@ -65,7 +65,7 @@ export default function ResultVideo({
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-brand shadow-lg ring-1 ring-black/5 backdrop-blur"
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-brand shadow-float ring-1 ring-black/5 backdrop-blur"
             >
               <svg
                 width="26"

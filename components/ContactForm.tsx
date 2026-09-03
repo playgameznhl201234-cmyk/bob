@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/config";
+import Button from "./ui/Button";
 import SlideToVerify from "./SlideToVerify";
 import Recaptcha from "./Recaptcha";
 
@@ -151,7 +152,7 @@ export default function ContactForm() {
     return (
       <div
         role="status"
-        className="flex h-full flex-col items-center justify-center gap-4 rounded-2xl border border-teal-deep/30 bg-white p-10 text-center shadow-sm"
+        className="flex h-full flex-col items-center justify-center gap-4 rounded-2xl border border-teal-deep/30 bg-white p-10 text-center shadow-card"
       >
         <span
           className="flex h-14 w-14 items-center justify-center rounded-full bg-teal/20 text-teal-ink"
@@ -194,7 +195,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
       aria-label="Book a free consultation"
     >
       {/* FormSubmit extras: subject line for the notification email +
@@ -372,13 +373,14 @@ export default function ContactForm() {
           </p>
         )}
 
-        <button
+        <Button
           type="submit"
+          size="lg"
           disabled={status === "sending"}
-          className="w-full cursor-pointer rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-md transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-60"
+          className="w-full disabled:cursor-wait"
         >
           {status === "sending" ? "Sending…" : "Request my free consultation"}
-        </button>
+        </Button>
 
         <p className="text-center text-xs leading-relaxed text-ink-soft">
           No spam, no sales pressure — your details are only used to get back

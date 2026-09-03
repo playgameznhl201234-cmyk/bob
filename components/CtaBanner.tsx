@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
 import Reveal from "./Reveal";
+import Button from "./ui/Button";
 
 /** Post-social-proof call to action, placed after the results section. */
 export default function CtaBanner() {
@@ -9,21 +9,16 @@ export default function CtaBanner() {
     <section aria-label="Book a consultation" className="bg-brand">
       <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-16">
         <Reveal>
-          <h2 className="font-heading text-3xl text-white sm:text-4xl">
+          <h2 className="font-heading text-h2 text-white">
             Ready to feel your best?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-cream/90">
+          <p className="mx-auto mt-3 max-w-xl text-lead text-cream/90">
             It starts with a free, friendly conversation about where you are
             and where you&rsquo;d love to be.
           </p>
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="mt-7 inline-block rounded-full bg-white px-8 py-4 text-base font-semibold text-brand shadow-md transition-colors hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
+          <Button href="#contact" variant="onBrand" size="lg" className="mt-7">
             Book your free consultation
-          </motion.a>
+          </Button>
         </Reveal>
       </div>
     </section>

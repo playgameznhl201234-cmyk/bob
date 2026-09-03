@@ -8,10 +8,55 @@
   --color-teal: #2fd5c8; /* bright turquoise — decorative accents only */
   --color-teal-deep: #0f8c81;
   --color-teal-ink: #0b6e66; /* accessible teal for text on cream */
-  --color-cream: #f8f3ea; /* warm cream page background */
-  --color-cream-deep: #efe7d7;
+  /* Surfaces, lightest to warmest. The page is a calm warm off-white and
+     the cream is now a deliberate accent band rather than a wash over
+     everything — content sits on the quiet tone, warmth marks the sections
+     that should stand out. */
+  --color-cream: #fcfbf9; /* page surface */
+  --color-cream-deep: #f4f1ea; /* warm alternating band */
+  --color-cream-deeper: #ece6da; /* deepest band, the step into the footer */
   --color-ink: #22333e; /* body text */
   --color-ink-soft: #51626d; /* secondary text */
+
+  /* Hairlines. Previously every border was ink at 10% alpha, which reads as
+     grey over cream and slightly blue over white — the line changed colour
+     depending on what was behind it. These are opaque and warm, so every
+     edge on the site matches. */
+  --color-line: #e6dfd2;
+  --color-line-strong: #d5c9b4;
+}
+
+@theme {
+  /* Elevation. A single hairline shadow (Tailwind's shadow-sm) is what makes
+     cards read as flat rectangles. Each of these pairs a tight contact
+     shadow with a wide, very soft one — the card looks like it is resting on
+     the page rather than pasted onto it. Escalate card → lift → float. */
+  --shadow-card:
+    0 1px 2px rgba(34, 51, 62, 0.05), 0 12px 28px -18px rgba(34, 51, 62, 0.3);
+  --shadow-lift:
+    0 2px 4px rgba(34, 51, 62, 0.06), 0 22px 40px -24px rgba(34, 51, 62, 0.42);
+  --shadow-float:
+    0 3px 6px rgba(34, 51, 62, 0.07), 0 30px 56px -28px rgba(34, 51, 62, 0.48);
+}
+
+@theme {
+  /* Fluid type. The low value is the size at a 375px screen, the clamp
+     ceiling is where it stops growing; line-height and tracking travel with
+     the size so headings stay tight when large and readable when small.
+     Replaces per-component steps like `text-3xl sm:text-4xl`. */
+  --text-display: clamp(2.25rem, 1.63rem + 2.65vw, 3.75rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.015em;
+
+  --text-h2: clamp(1.875rem, 1.71rem + 0.71vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.012em;
+
+  --text-lead: clamp(1.125rem, 1.1rem + 0.1vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+
+  /* One source of truth for the vertical rhythm between bands. */
+  --space-section: clamp(4rem, 2.09rem + 8.14vw, 6rem);
 }
 
 @theme inline {
@@ -20,29 +65,72 @@
   --font-script: var(--font-dancing);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+/* Vertical padding shared by every band on the page. */
+@utility section-y {
+  padding-block: var(--space-section);
 }
 
-section[id] {
-  scroll-margin-top: 4.5rem;
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
 
-body {
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-}
+  /* Opt in rather than override: nobody who asked for reduced motion ever
+     gets the smooth-scroll behaviour in the first place. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-::selection {
-  background: var(--color-teal);
-  color: var(--color-brand-ink);
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Headings break into even lines instead of leaving one orphan word;
+     paragraphs just avoid the orphan. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One keyboard-focus ring for the whole site, so nothing can ship without
+     one. Components may still override it locally. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-teal-deep);
+    color: #fff;
+  }
 }
 
 /* Auto-scrolling testimonial strip */
 .marquee {
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
   mask-image: linear-gradient(
     to right,
     transparent,
@@ -56,6 +144,11 @@ body {
   display: flex;
   width: max-content;
   animation: marquee 55s linear infinite;
+  /* Keep the strip on its own compositor layer — without these hints mobile
+     browsers re-rasterise the whole row every frame and the scroll stutters. */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .marquee:hover .marquee-track,
@@ -69,16 +162,53 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Gentle hover lift shared by the static content cards. Plain CSS keeps
+   those sections server-rendered — no client JS just to answer a hover. */
+.lift {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+/* Pointer devices only, so a tap on a touch screen doesn't leave the card
+   stuck in its hover state. */
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
   }
+}
+
+/* Catch-all: neutralises every CSS animation and transition on the page,
+   including any added later that nobody remembers to guard. The block below
+   then handles the cases that need more than a duration change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .marquee {
     overflow-x: auto;
+    -webkit-mask-image: none;
     mask-image: none;
   }
   .marquee-track {
     animation: none;
+    will-change: auto;
+  }
+  /* Keep the colour/shadow feedback, drop the movement. */
+  .lift {
+    transition: box-shadow 0.28s ease;
+  }
+  .lift:hover {
+    transform: none;
   }
   /* the track is duplicated for the seamless loop — show one copy when static */
   .marquee-track li[aria-hidden="true"] {

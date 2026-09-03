@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Logo from "./Logo";
+import Button from "./ui/Button";
 
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
@@ -33,7 +34,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#home"
@@ -54,7 +55,7 @@ export default function Header() {
                 aria-current={isActive ? "true" : undefined}
                 className={`rounded px-1 py-2 text-sm font-semibold transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
                   isActive
-                    ? "text-brand underline decoration-teal decoration-2 underline-offset-8"
+                    ? "text-brand underline decoration-teal-deep decoration-2 underline-offset-8"
                     : "text-ink"
                 }`}
               >
@@ -62,14 +63,9 @@ export default function Header() {
               </a>
             );
           })}
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
+          <Button href="#contact" size="sm">
             Book a consultation
-          </motion.a>
+          </Button>
         </nav>
 
         <button
@@ -117,7 +113,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full overflow-hidden border-b border-t border-ink/10 bg-cream shadow-lg md:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-t border-line bg-cream shadow-float md:hidden"
           >
             <div className="px-4 pb-6 pt-2">
               <ul>
@@ -139,14 +135,13 @@ export default function Header() {
                   );
                 })}
               </ul>
-              <motion.a
+              <Button
                 href="#contact"
-                whileTap={{ scale: 0.97 }}
-                className="mt-3 block rounded-full bg-brand px-5 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-brand-deep"
+                className="mt-3 w-full"
                 onClick={() => setOpen(false)}
               >
                 Book a consultation
-              </motion.a>
+              </Button>
             </div>
           </motion.nav>
         )}

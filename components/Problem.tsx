@@ -1,4 +1,6 @@
 import Reveal from "./Reveal";
+import Section from "./ui/Section";
+import SectionHeading from "./ui/SectionHeading";
 
 const STRUGGLES = [
   {
@@ -33,64 +35,52 @@ const STRUGGLES = [
 
 export default function Problem() {
   return (
-    <section
-      aria-labelledby="problem-heading"
-      className="border-y border-ink/10 bg-white"
-    >
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2
-            id="problem-heading"
-            className="font-heading text-3xl text-brand sm:text-4xl"
-          >
-            Does this sound like you?
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            You don’t need to push harder or do more. You need a plan that
-            honours your body, your history, and where you want to go.
-          </p>
-        </Reveal>
+    <Section tone="warm" border="y" labelledBy="problem-heading">
+      <SectionHeading
+        id="problem-heading"
+        title="Does this sound like you?"
+        intro="You don’t need to push harder or do more. You need a plan that honours your body, your history, and where you want to go."
+      />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {STRUGGLES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 100}>
-              <article className="h-full rounded-2xl border border-ink/10 bg-cream p-7">
-                <span
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/10 text-brand"
-                  aria-hidden="true"
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {STRUGGLES.map((s, i) => (
+          <Reveal key={s.title} delay={i * 100}>
+            <article className="lift h-full rounded-2xl border border-line bg-white p-7">
+              <span
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/10 text-brand"
+                aria-hidden="true"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {s.icon}
-                  </svg>
-                </span>
-                <h3 className="mt-5 font-heading text-xl text-brand">
-                  {s.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-ink-soft">{s.body}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mx-auto mt-12 max-w-2xl text-center">
-          <p className="text-lg leading-relaxed text-ink">
-            Your body is capable of so much more than you’ve been told.{" "}
-            <span className="font-semibold text-brand">
-              With a thoughtful assessment and a plan built around you, you can
-              move freely, grow stronger, and truly enjoy it.
-            </span>
-          </p>
-        </Reveal>
+                  {s.icon}
+                </svg>
+              </span>
+              <h3 className="mt-5 font-heading text-xl text-brand">
+                {s.title}
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">{s.body}</p>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
+
+      <Reveal className="mx-auto mt-12 max-w-2xl text-center">
+        <p className="text-lead text-ink">
+          Your body is capable of so much more than you’ve been told.{" "}
+          <span className="font-semibold text-brand">
+            With a thoughtful assessment and a plan built around you, you can
+            move freely, grow stronger, and truly enjoy it.
+          </span>
+        </p>
+      </Reveal>
+    </Section>
   );
 }

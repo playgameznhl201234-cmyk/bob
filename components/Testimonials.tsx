@@ -43,7 +43,7 @@ export default function Testimonials() {
               <li
                 key={i}
                 aria-hidden={i >= TESTIMONIALS.length || undefined}
-                className="mr-4 flex w-80 shrink-0 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:w-96"
+                className="lift mr-4 flex w-80 shrink-0 rounded-2xl border border-line bg-cream-deep p-6 shadow-card sm:w-96"
               >
                 <blockquote className="flex flex-col gap-3">
                   <p className="text-[15px] leading-relaxed text-ink">

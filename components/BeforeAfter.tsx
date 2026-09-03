@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -21,7 +21,15 @@ import {
  *
  * On first scroll into view the divider performs a short sweep so visitors
  * can see it's interactive — skipped for reduced-motion users.
+ *
+ * On touch we wait for a clear horizontal intent before taking the gesture,
+ * so a vertical page scroll that happens to start on the image never yanks
+ * the divider sideways.
  */
+
+// useLayoutEffect warns during SSR; fall back to useEffect on the server.
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 export default function BeforeAfter({
   before,
   after,
@@ -42,8 +50,29 @@ export default function BeforeAfter({
   const target = useMotionValue(50);
   const pos = useSpring(target, { stiffness: 320, damping: 34, mass: 0.5 });
 
+  // The divider is centred by CSS and offset with a transform: moving it by
+  // pixels on the compositor is far smoother on mobile than re-resolving a
+  // percentage `left` every frame (which costs a layout pass each time).
+  const width = useMotionValue(0);
+  useIsoLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const measure = () => width.set(el.getBoundingClientRect().width);
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [width]);
+
   const clip = useTransform(pos, (v) => `inset(0 ${100 - v}% 0 0)`);
-  const left = useTransform(pos, (v) => `${v}%`);
+  const dividerX = useTransform(
+    [pos, width],
+    ([v, w]: number[]) => ((v - 50) / 100) * w,
+  );
   // Labels fade out as the divider approaches them.
   const beforeLabelOpacity = useTransform(pos, [12, 26], [0, 1]);
   const afterLabelOpacity = useTransform(pos, [74, 88], [1, 0]);
@@ -74,24 +103,67 @@ export default function BeforeAfter({
     target.set(Math.max(0, Math.min(100, target.get() + delta)));
   }
 
+  // Touch/pen gestures start here and only become a drag once they're
+  // clearly horizontal; mouse presses take effect immediately.
+  const pending = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  function beginDrag(el: HTMLElement, pointerId: number, clientX: number) {
+    pending.current = null;
+    try {
+      el.setPointerCapture(pointerId);
+    } catch {
+      // Capture is best-effort — dragging still works without it.
+    }
+    setDragging(true);
+    setFromClientX(clientX);
+  }
+
   return (
     <div
       ref={containerRef}
       onPointerDown={(e) => {
-        // Ignore secondary buttons; start dragging from anywhere on the image.
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-        setDragging(true);
-        setFromClientX(e.clientX);
+        if (e.pointerType === "mouse") {
+          // Ignore secondary buttons; drag from anywhere on the image.
+          if (e.button !== 0) return;
+          beginDrag(e.currentTarget, e.pointerId, e.clientX);
+          return;
+        }
+        // Touch: remember where the finger landed and decide on the first move.
+        pending.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
       }}
       onPointerMove={(e) => {
-        if (dragging) setFromClientX(e.clientX);
+        if (dragging) {
+          setFromClientX(e.clientX);
+          return;
+        }
+        const start = pending.current;
+        if (!start || start.id !== e.pointerId) return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        // A mostly-vertical move is the visitor scrolling the page — let go.
+        if (Math.abs(dy) > Math.abs(dx)) {
+          pending.current = null;
+          return;
+        }
+        if (Math.abs(dx) < 6) return;
+        beginDrag(e.currentTarget, e.pointerId, e.clientX);
       }}
       onPointerUp={(e) => {
+        const start = pending.current;
+        // A clean tap (no drag) jumps the divider to the tapped point.
+        if (!dragging && start && start.id === e.pointerId) {
+          setFromClientX(e.clientX);
+        }
+        pending.current = null;
         setDragging(false);
-        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
       }}
-      onPointerCancel={() => setDragging(false)}
+      onPointerCancel={() => {
+        pending.current = null;
+        setDragging(false);
+      }}
       className={`group relative aspect-[3/4] w-full touch-pan-y select-none overflow-hidden ${
         dragging ? "cursor-grabbing" : "cursor-grab"
       }`}
@@ -109,7 +181,7 @@ export default function BeforeAfter({
 
       {/* BEFORE — clipped to the divider */}
       <motion.div
-        style={{ clipPath: clip }}
+        style={{ clipPath: clip, willChange: "clip-path" }}
         className="pointer-events-none absolute inset-0"
       >
         <Image
@@ -138,8 +210,8 @@ export default function BeforeAfter({
 
       {/* Divider line + handle */}
       <motion.div
-        style={{ left }}
-        className="pointer-events-none absolute bottom-0 top-0 z-10 w-px -translate-x-1/2 bg-white/90 shadow-[0_0_12px_rgba(0,0,0,0.45)]"
+        style={{ x: dividerX }}
+        className="pointer-events-none absolute bottom-0 left-1/2 top-0 z-10 w-px -translate-x-1/2 bg-white/90 shadow-[0_0_12px_rgba(0,0,0,0.45)]"
       >
         <motion.button
           type="button"

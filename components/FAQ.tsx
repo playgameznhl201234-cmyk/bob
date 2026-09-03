@@ -1,43 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import Reveal from "./Reveal";
-
-/* PLACEHOLDER: drafted answers — have Diana review the wording, and add the
-   gym / training location to the last answer once confirmed. */
-const FAQS = [
-  {
-    question: "Do I need to be fit before I start?",
-    answer:
-      "Not at all — you're welcome exactly as you are today. The assessment meets you right where you're starting, and we build from there at a pace that feels good for you.",
-  },
-  {
-    question: "I'm in pain right now. Can I still train?",
-    answer:
-      "In most cases, yes — gently working with your body, not through pain, is exactly what I specialize in. To be clear, I'm a personal trainer, not a medical professional: I don't diagnose injuries, provide treatment or therapy, or replace the care of your doctor or physiotherapist. If you have a diagnosed condition or you're currently under someone's care, please check with them first — I'm always glad to train alongside their guidance.",
-  },
-  {
-    question: "What happens in the free consultation?",
-    answer:
-      "Thirty minutes, in person in Saskatoon: we talk through your pain history and goals, look at how you move, and you leave with an outline of what your first four weeks would look like — whether or not we end up working together.",
-  },
-  {
-    question: "How much does coaching cost?",
-    answer:
-      "It depends on how often we train, so I cover exact numbers in the consultation — no pressure, no upselling.",
-  },
-  {
-    question: "Do you train teens and youth athletes?",
-    answer:
-      "Yes — a lot of my work is with young athletes recovering from a sports injury or building the strength and movement quality that prevents the next one. Sessions for minors are arranged with a parent or guardian.",
-  },
-  {
-    question: "Where do sessions happen?",
-    answer:
-      "In person, in Saskatoon. Once you reach out, we'll text you the exact time and location details for your assessment.",
-  },
-];
+import { FAQS } from "@/lib/faqs";
+import Section from "./ui/Section";
+import SectionHeading from "./ui/SectionHeading";
 
 function FaqItem({
   question,
@@ -53,7 +21,7 @@ function FaqItem({
   const buttonId = `faq-button-${index}`;
 
   return (
-    <li className="border-b border-ink/10 last:border-b-0">
+    <li className="border-b border-line last:border-b-0">
       <h3>
         <button
           type="button"
@@ -85,61 +53,52 @@ function FaqItem({
           </motion.span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="panel"
-            id={panelId}
-            role="region"
-            aria-labelledby={buttonId}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 pr-12 leading-relaxed text-ink-soft">
-              {answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always mounted. Unmounting the closed panel kept every answer out
+          of the served HTML — invisible to crawlers and to in-page search —
+          so it collapses to zero height instead. `inert` keeps a closed
+          answer out of the accessibility tree and out of the tab order. */}
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        inert={!open}
+        initial={{ height: 0, opacity: 0 }}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="overflow-hidden"
+      >
+        <p className="pb-5 pr-12 leading-relaxed text-ink-soft">{answer}</p>
+      </motion.div>
     </li>
   );
 }
 
 export default function FAQ() {
   return (
-    <section
+    <Section
       id="faq"
-      aria-labelledby="faq-heading"
-      className="border-t border-ink/10 bg-white"
+      tone="warm"
+      border="top"
+      width="narrow"
+      labelledBy="faq-heading"
     >
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <Reveal className="text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-teal-ink">
-            Common questions
-          </p>
-          <h2
-            id="faq-heading"
-            className="mt-3 font-heading text-3xl text-brand sm:text-4xl"
-          >
-            Frequently asked questions
-          </h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <ul className="mt-10">
-            {FAQS.map((faq, i) => (
-              <FaqItem
-                key={faq.question}
-                question={faq.question}
-                answer={faq.answer}
-                index={i}
-              />
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-    </section>
+      <SectionHeading
+        id="faq-heading"
+        eyebrow="Common questions"
+        title="Frequently asked questions"
+      />
+      <Reveal delay={100}>
+        <ul className="mt-10">
+          {FAQS.map((faq, i) => (
+            <FaqItem
+              key={faq.question}
+              question={faq.question}
+              answer={faq.answer}
+              index={i}
+            />
+          ))}
+        </ul>
+      </Reveal>
+    </Section>
   );
 }

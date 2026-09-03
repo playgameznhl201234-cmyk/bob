@@ -15,6 +15,7 @@ import StickyBookBar from "@/components/StickyBookBar";
 import ConsultPopup from "@/components/ConsultPopup";
 import { siteConfig } from "@/lib/config";
 import { getGoogleRating } from "@/lib/google-reviews";
+import { FAQS } from "@/lib/faqs";
 
 /* LocalBusiness structured data — helps Google surface the site for local
    searches like "personal trainer Saskatoon". Once there are real Google
@@ -37,6 +38,19 @@ const structuredData = {
     addressCountry: "CA",
   },
   sameAs: [siteConfig.instagram, siteConfig.facebook],
+};
+
+/* The accordion collapses each answer to zero height, so this is what makes
+   the FAQ content machine-readable. Generated from the same source the
+   accordion renders, so the two can't drift. */
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
 };
 
 export default async function Home() {
@@ -69,6 +83,10 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
     </>
   );
