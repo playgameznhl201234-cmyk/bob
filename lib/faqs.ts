@@ -16,14 +16,14 @@ export const FAQS = [
       "In most cases, yes — gently working with your body, not through pain, is exactly what I specialize in. To be clear, I'm a personal trainer, not a medical professional: I don't diagnose injuries, provide treatment or therapy, or replace the care of your doctor or physiotherapist. If you have a diagnosed condition or you're currently under someone's care, please check with them first — I'm always glad to train alongside their guidance.",
   },
   {
-    question: "What happens in the free consultation?",
+    question: "What happens in the free assessment?",
     answer:
       "Thirty minutes, in person in Saskatoon: we talk through your pain history and goals, look at how you move, and you leave with an outline of what your first four weeks would look like — whether or not we end up working together.",
   },
   {
     question: "How much does coaching cost?",
     answer:
-      "It depends on how often we train, so I cover exact numbers in the consultation — no pressure, no upselling.",
+      "It depends on how often we train, so I explain exact numbers at your assessment — no pressure, no upselling.",
   },
   {
     question: "Do you train teens and youth athletes?",

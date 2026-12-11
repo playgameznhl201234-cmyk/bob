@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  * feel is built in; MotionConfig reducedMotion="user" drops it for anyone who
  * asks for reduced motion.
  */
-type Variant = "primary" | "outline" | "onBrand";
+type Variant = "primary" | "outline" | "onBrand" | "accent" | "onNight";
 type Size = "sm" | "md" | "lg";
 
 const base = cn(
@@ -29,6 +29,12 @@ const base = cn(
 const variants: Record<Variant, string> = {
   primary: "bg-brand text-white shadow-card hover:bg-brand-deep hover:shadow-lift",
   outline: "border border-brand/30 text-brand hover:border-brand hover:bg-white",
+  // The booking action: coral, the loudest thing on any screen it appears on.
+  accent:
+    "bg-coral-deep text-white shadow-card hover:bg-coral-dark hover:shadow-lift focus-visible:outline-coral",
+  // Quiet companion button on the night hero.
+  onNight:
+    "border border-white/35 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white",
   // For use on the brand-blue band, where the default focus ring would vanish.
   onBrand:
     "bg-white text-brand shadow-card hover:bg-cream-deep hover:shadow-lift focus-visible:outline-white",

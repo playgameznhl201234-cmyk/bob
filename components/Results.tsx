@@ -24,16 +24,7 @@ type ResultClip =
   | { instagram: string; file?: never; poster?: never; label?: never };
 
 const VIDEOS: ResultClip[] = [
-  {
-    file: "/videos/progression.mp4",
-    poster: "/videos/progression.jpg",
-    label: "Before and after: seated good morning, squat, split squat and more",
-  },
-  {
-    file: "/videos/ankle-to-lacrosse.mp4",
-    poster: "/videos/ankle-to-lacrosse.jpg",
-    label: "Client result: from ankle pain to playing lacrosse confidently",
-  },
+  // The progression and lacrosse clips now live in the Stories section under the hero.
   {
     file: "/videos/youth-athlete.mp4",
     poster: "/videos/youth-athlete.jpg",
@@ -105,7 +96,7 @@ export default function Results() {
               on Instagram.
             </p>
           </Reveal>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-8 max-w-xs">
             {VIDEOS.map((clip, i) => (
               <Reveal key={clip.file ?? clip.instagram} delay={i * 100}>
                 {clip.file ? (

@@ -39,7 +39,7 @@ export default function SectionHeading({
         <p
           className={cn(
             "text-sm font-bold uppercase tracking-widest",
-            onBrand ? "text-cream/80" : "text-teal-ink",
+            onBrand ? "text-teal" : "text-teal-ink",
           )}
         >
           {eyebrow}
