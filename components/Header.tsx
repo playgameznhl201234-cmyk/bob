@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Logo from "./Logo";
 import Button from "./ui/Button";
+import { bookHref } from "@/lib/config";
 
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
@@ -63,8 +64,8 @@ export default function Header() {
               </a>
             );
           })}
-          <Button href="#contact" size="sm">
-            Book a consultation
+          <Button href={bookHref("nav")} size="sm" variant="accent">
+            Book a free assessment
           </Button>
         </nav>
 
@@ -136,11 +137,12 @@ export default function Header() {
                 })}
               </ul>
               <Button
-                href="#contact"
+                href={bookHref("nav")}
+                variant="accent"
                 className="mt-3 w-full"
                 onClick={() => setOpen(false)}
               >
-                Book a consultation
+                Book a free assessment
               </Button>
             </div>
           </motion.nav>

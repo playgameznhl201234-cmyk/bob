@@ -30,9 +30,9 @@ export default function Consultation() {
     >
       <SectionHeading
         id="contact-heading"
-        eyebrow="Free consultation"
-        title="Let’s take the first step together"
-        intro="The consultation is free, and there’s no pressure at all. Here’s what it includes:"
+        eyebrow="Free assessment"
+        title="Prefer to message Diana?"
+        intro="Send a note and she’ll reply within one business day to set up your free assessment. Here’s what it includes:"
         align="left"
       >
         <ul className="mt-8 space-y-5">
@@ -77,7 +77,7 @@ export default function Consultation() {
               rel="noopener noreferrer"
               className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
             >
-              Book your consultation time directly
+              Book your assessment time directly
             </a>
           </p>
         )}

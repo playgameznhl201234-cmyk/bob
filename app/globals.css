@@ -22,6 +22,16 @@
      grey over cream and slightly blue over white — the line changed colour
      depending on what was behind it. These are opaque and warm, so every
      edge on the site matches. */
+  /* Energy palette. Night is the hero's deep blue (the logo blue taken darker);
+     coral is reserved for the booking action so it is always the loudest
+     thing on screen. coral-deep (4.6:1 with white) is the one used behind
+     white text. */
+  --color-night: #0b2432;
+  --color-night-soft: #123a50;
+  --color-coral: #e8673a;
+  --color-coral-deep: #c4512a;
+  --color-coral-dark: #a64322;
+
   --color-line: #e6dfd2;
   --color-line-strong: #d5c9b4;
 }
@@ -179,6 +189,81 @@
   }
 }
 
+/* Hero motion. Keyframes start at a visible opacity so text is readable even
+   if the animation never gets to run (hidden tab, throttled frames). */
+@keyframes rise {
+  from {
+    opacity: 0.4;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+.drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+/* Soft expanding ring behind the main booking button. */
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 103, 58, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgba(232, 103, 58, 0);
+  }
+}
+.pulse-ring {
+  animation: ring 2.6s ease-out infinite;
+}
+
+/* Horizontal card rail: swipes on phones, becomes a grid on desktop. */
+.rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: 1rem;
+  margin-inline: -1rem;
+  padding-bottom: 1rem;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: center;
+  flex: 0 0 min(78%, 18rem);
+}
+@media (min-width: 768px) {
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+  .rail > * {
+    flex: initial;
+  }
+}
+
 /* Catch-all: neutralises every CSS animation and transition on the page,
    including any added later that nobody remembers to guard. The block below
    then handles the cases that need more than a duration change. */
@@ -194,6 +279,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drift,
+  .pulse-ring {
+    animation: none;
+  }
   .marquee {
     overflow-x: auto;
     -webkit-mask-image: none;

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * Padding comes from --space-section (see globals.css), which scales with the
  * viewport rather than stepping once at the `sm` breakpoint.
  */
-type Tone = "paper" | "warm" | "warmDeep" | "brand";
+type Tone = "paper" | "warm" | "warmDeep" | "brand" | "night";
 type Border = "none" | "y" | "top";
 type Width = "wide" | "prose" | "narrow";
 
@@ -17,6 +17,7 @@ const tones: Record<Tone, string> = {
   warm: "bg-cream-deep",
   warmDeep: "bg-cream-deeper",
   brand: "bg-brand",
+  night: "bg-night text-white",
 };
 
 const borders: Record<Border, string> = {

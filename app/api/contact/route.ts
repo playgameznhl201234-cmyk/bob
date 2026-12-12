@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     goal: body.goal ?? "",
     preferred_time: body.preferred_time ?? "",
     message: body.message ?? "",
-    _subject: "New consultation request — PainFreeDiana website",
+    _subject: "New free assessment request — PainFreeDiana website",
   };
 
   try {

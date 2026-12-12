@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Button from "./ui/Button";
+import { bookHref } from "@/lib/config";
 
 /**
- * Mobile-only "Book a free consultation" bar pinned to the bottom of the
+ * Mobile-only "Book a free assessment" bar pinned to the bottom of the
  * screen. Appears after scrolling past the hero, and hides while the contact
  * section is on screen so it never covers the form.
  */
@@ -55,8 +56,8 @@ export default function StickyBookBar() {
           className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-3 pt-3 backdrop-blur-md md:hidden"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
-          <Button href="#contact" className="w-full shadow-float">
-            Book a free consultation
+          <Button href={bookHref("sticky")} variant="accent" className="pulse-ring w-full shadow-float">
+            Book a free assessment
           </Button>
         </motion.div>
       )}
