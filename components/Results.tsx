@@ -50,12 +50,13 @@ const RESULT = {
 
 export default function Results() {
   return (
-    <Section id="results" tone="warm" border="y" labelledBy="results-heading">
+    <Section id="results" tone="night" labelledBy="results-heading">
       <SectionHeading
         id="results-heading"
         eyebrow="Client results"
         title="Real people, real progress"
         intro="Different bodies, different starting points — every one supported with care, patience, and a plan made just for them."
+        tone="onBrand"
       />
 
       <Reveal delay={100} className="mx-auto mt-12 max-w-md">
@@ -80,16 +81,16 @@ export default function Results() {
       {VIDEOS.length > 0 && (
         <>
           <Reveal className="mx-auto mt-16 max-w-2xl text-center">
-            <h3 className="font-heading text-2xl text-brand sm:text-3xl">
+            <h3 className="font-heading text-2xl text-white sm:text-3xl">
               Watch it happen
             </h3>
-            <p className="mt-3 text-lg leading-relaxed text-ink-soft">
+            <p className="mt-3 text-lg leading-relaxed text-white/80">
               Real training moments from{" "}
               <a
                 href="https://www.instagram.com/painfreediana/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-brand underline-offset-4 hover:underline"
+                className="font-semibold text-teal underline-offset-4 hover:underline"
               >
                 @painfreediana
               </a>{" "}
@@ -119,6 +120,11 @@ export default function Results() {
           </div>
         </>
       )}
+      <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-white/60">
+        Results shown are individual experiences, shared with the clients&rsquo;
+        permission. They are not a promise of the results you will get.
+        Diana is a personal trainer, not a medical professional.
+      </p>
     </Section>
   );
 }

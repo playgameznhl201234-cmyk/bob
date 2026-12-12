@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
 import { siteConfig } from "@/lib/config";
+import CookieSettingsLink from "./CookieSettingsLink";
 
 /** Shared chrome for legal pages (privacy policy, terms & conditions). */
 export default function LegalPage({
@@ -42,7 +43,8 @@ export default function LegalPage({
           © {new Date().getFullYear()} {siteConfig.businessName} ·{" "}
           {siteConfig.trainerName} · {siteConfig.location} · All rights
           reserved. · <Link href="/privacy" className="underline">Privacy policy</Link> ·{" "}
-          <Link href="/terms" className="underline">Terms &amp; conditions</Link>
+          <Link href="/terms" className="underline">Terms &amp; conditions</Link> ·{" "}
+          <CookieSettingsLink className="cursor-pointer underline" />
         </div>
       </footer>
     </>

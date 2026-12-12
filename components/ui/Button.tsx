@@ -31,7 +31,7 @@ const variants: Record<Variant, string> = {
   outline: "border border-brand/30 text-brand hover:border-brand hover:bg-white",
   // The booking action: coral, the loudest thing on any screen it appears on.
   accent:
-    "bg-coral-deep text-white shadow-card hover:bg-coral-dark hover:shadow-lift focus-visible:outline-coral",
+    "shine bg-coral-deep text-white shadow-card hover:bg-coral-dark hover:shadow-lift focus-visible:outline-coral",
   // Quiet companion button on the night hero.
   onNight:
     "border border-white/35 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white",

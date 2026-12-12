@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/config";
 import Button from "./ui/Button";
 import SlideToVerify from "./SlideToVerify";
 import Recaptcha from "./Recaptcha";
+import { openConsentSettings, useConsent } from "@/lib/consent";
 
 // When a reCAPTCHA site key is configured, the form uses the real Google
 // reCAPTCHA (verified server-side at /api/contact). Otherwise it falls back
@@ -48,7 +49,9 @@ function buildMailtoUrl(data: FormData) {
 }
 
 export default function ContactForm() {
-  const useRecaptcha = RECAPTCHA_SITE_KEY !== "";
+  // Google reCAPTCHA only runs after the visitor opts in (cookie settings).
+  const consent = useConsent();
+  const useRecaptcha = RECAPTCHA_SITE_KEY !== "" && consent?.recaptcha === true;
   const [status, setStatus] = useState<Status>("idle");
   const [firstName, setFirstName] = useState("");
   const [botError, setBotError] = useState("");
@@ -341,7 +344,21 @@ export default function ContactForm() {
         {useRecaptcha ? (
           <Recaptcha siteKey={RECAPTCHA_SITE_KEY} onToken={setRecaptchaToken} />
         ) : (
-          <SlideToVerify onVerifiedChange={setVerified} />
+          <>
+            <SlideToVerify onVerifiedChange={setVerified} />
+            {RECAPTCHA_SITE_KEY !== "" && (
+              <p className="text-xs text-ink-soft">
+                Prefer Google&rsquo;s spam check?{" "}
+                <button
+                  type="button"
+                  onClick={openConsentSettings}
+                  className="cursor-pointer font-semibold text-brand underline underline-offset-2"
+                >
+                  Change cookie settings
+                </button>
+              </p>
+            )}
+          </>
         )}
 
         {botError && (

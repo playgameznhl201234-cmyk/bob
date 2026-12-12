@@ -104,7 +104,11 @@ export default function Stories() {
           </Reveal>
         ))}
       </div>
-      <div className="mt-10 text-center">
+      <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-ink-soft">
+        Individual experiences, shared with permission. Results vary and are
+        not guaranteed.
+      </p>
+      <div className="mt-6 text-center">
         <Button href={bookHref("stories")} variant="accent" size="lg" className="w-full sm:w-auto">
           Book a free assessment
         </Button>

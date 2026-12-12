@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lora, Raleway, Dancing_Script } from "next/font/google";
 import Providers from "@/components/Providers";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
 const lora = Lora({
@@ -62,7 +63,10 @@ export default function RootLayout({
           {/* scroll-reveal is JS-driven — keep content visible without it */}
           <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <CookieConsent />
+        </Providers>
       </body>
     </html>
   );

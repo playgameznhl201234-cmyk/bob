@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import BrandName from "./BrandName";
 import { siteConfig } from "@/lib/config";
+import CookieSettingsLink from "./CookieSettingsLink";
 
 const NAV_LINKS = [
   { href: "/#home", label: "Home" },
@@ -151,7 +152,9 @@ export default function Footer() {
             ·{" "}
             <Link href="/terms" className="underline hover:text-teal">
               Terms
-            </Link>
+            </Link>{" "}
+            ·{" "}
+            <CookieSettingsLink className="cursor-pointer underline hover:text-teal" />
           </p>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-cream/45">
             The content on this website is provided for general information
