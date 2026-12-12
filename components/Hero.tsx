@@ -41,7 +41,24 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
             className="rise mt-6 font-heading text-display text-white [--d:100ms] sm:text-[3.25rem] lg:text-[3.6rem]"
           >
             Build strength and move with{" "}
-            <span className="text-teal">more confidence</span>
+            <span className="relative inline-block whitespace-nowrap">
+              <span className="shimmer text-teal">more confidence</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+                className="draw absolute -bottom-1 left-0 h-2.5 w-full text-coral"
+              >
+                <path
+                  d="M2 8 C 40 2, 90 12, 130 6 S 185 4, 198 7"
+                  pathLength="1"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h1>
           <p className="rise mx-auto mt-6 max-w-xl text-lead text-white/80 [--d:200ms] lg:mx-0">
             One-on-one personal training for adults and youth athletes. Start

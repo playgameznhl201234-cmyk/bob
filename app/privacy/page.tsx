@@ -10,12 +10,13 @@ export const metadata: Metadata = {
 };
 
 /* PLACEHOLDER: this policy was drafted to match how the site actually works
-   (contact form → email, Instagram embeds, no tracking cookies). Have it
-   reviewed by a legal professional before relying on it, and update it if
-   analytics or other services are added later. */
+   (contact form → email, online booking, optional Google reCAPTCHA, hosting on
+   Vercel). It is NOT legal advice: have a lawyer in Saskatchewan review it
+   before relying on it, and update it if analytics or other services are
+   added later (and add the matching toggle in components/CookieConsent). */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="July 13, 2026">
+    <LegalPage title="Privacy policy" updated="December 11, 2026">
       <p>
         This policy explains what personal information{" "}
         <strong>{siteConfig.businessName}</strong> ({siteConfig.trainerName},{" "}
@@ -26,17 +27,23 @@ export default function PrivacyPage() {
 
       <h2>What we collect</h2>
       <p>
-        The only personal information this site collects is what you type into
-        the consultation form: your name, email address, phone number,
-        training preferences, and anything you add in the message field. There
-        are no user accounts and no hidden data collection.
+        The only personal information we collect is what you type in: on the
+        contact form or the free-assessment booking page, that is your name,
+        email address, phone number, what you would like to work on, a time you
+        choose, and anything you add in the message or notes field. If a
+        parent or guardian books for a young person, we also collect the young
+        person&rsquo;s name and age and the parent or guardian&rsquo;s name. We do
+        not collect health information through this website, so please do not
+        include it; Diana will talk with you about it in person. There are no
+        user accounts and no hidden data collection.
       </p>
 
       <h2>How we use it</h2>
       <p>
-        Your details are used for one purpose: responding to your consultation
-        request and communicating with you about training services. We do not
-        sell, rent, or share your information with anyone for marketing.
+        Your details are used to respond to your request, schedule and run your
+        free assessment, and communicate with you about training services. We
+        do not sell, rent, or share your information with anyone for
+        marketing.
       </p>
 
       <h2>How it&rsquo;s delivered and stored</h2>
@@ -51,30 +58,55 @@ export default function PrivacyPage() {
         </a>
         , a form-to-email service that processes your submission in order to
         deliver it. Depending on your choice, your request may instead be sent
-        from your own email app. We keep correspondence for as long as needed
-        to serve you; you can ask us to delete it at any time.
+        from your own email app.
+      </p>
+      <p>
+        Free-assessment bookings are saved in Diana&rsquo;s private scheduling
+        system, which is hosted online and protected by a login that only she
+        uses. This website is hosted by Vercel. Our service providers (FormSubmit,
+        Vercel, the scheduling system&rsquo;s database host, and Google if you
+        choose reCAPTCHA) may store or process information on servers outside
+        Canada, including in the United States, where the laws on access to
+        personal information may differ from Canada&rsquo;s.
+      </p>
+      <p>
+        We keep correspondence and booking details for as long as needed to
+        serve you, and you can ask us to delete them at any time.
       </p>
 
-      <h2>Cookies and embedded content</h2>
+      <h2>Cookies and similar technologies</h2>
       <p>
-        This site does not set tracking cookies. Some pages embed videos from
-        Instagram — when those load, Meta (Instagram&rsquo;s parent company) may
-        collect data and set cookies under{" "}
+        This site does not use advertising or analytics cookies. It stores two
+        small items on your device that it needs to work: your cookie choice,
+        and whether you closed the booking pop-up. These are strictly
+        necessary and always on.
+      </p>
+      <p>
+        One optional service is available and is <strong>off until you
+        allow it</strong>: Google reCAPTCHA, a spam check on the contact form.
+        If you allow it, Google loads its own scripts, may set cookies and
+        receives technical information such as your IP address, under{" "}
         <a
-          href="https://privacycenter.instagram.com/policy"
+          href="https://policies.google.com/privacy"
           target="_blank"
           rel="noopener noreferrer"
         >
-          its own privacy policy
+          Google&rsquo;s privacy policy
         </a>
-        . Links to our Instagram and Facebook profiles take you to those
+        . If you decline, you get a simple slider check instead and nothing is
+        sent to Google. You can change your choice at any time with the{" "}
+        <strong>Cookie settings</strong> link at the bottom of every page.
+      </p>
+      <p>
+        Links to our Instagram and Facebook profiles take you to those
         platforms, which have their own policies.
       </p>
 
       <h2>Your rights</h2>
       <p>
         You can ask what information we hold about you, ask us to correct it,
-        or ask us to delete it — just send the request through the{" "}
+        withdraw your consent, or ask us to delete it. Just send the request
+        through the{" "}
         <Link href="/#contact">contact form</Link> on our home page. We handle
         personal information in line with Canada&rsquo;s Personal Information
         Protection and Electronic Documents Act (PIPEDA).

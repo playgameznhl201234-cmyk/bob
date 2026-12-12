@@ -76,8 +76,8 @@ export default async function Home() {
         <HowItWorks />
         <Services />
         <Results />
-        <CtaBanner />
         <About />
+        <CtaBanner />
         <FAQ />
         <Consultation />
       </main>
