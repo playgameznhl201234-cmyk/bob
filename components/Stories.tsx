@@ -6,7 +6,7 @@ import Button from "./ui/Button";
 import { bookHref } from "@/lib/config";
 
 /**
- * Two client stories right under the hero: one adult, one youth athlete.
+ * A client story right under the hero (the adult seated good morning progression).
  *
  * Every field must be a VERIFIED fact, and `permission` must be true (Diana
  * and the client, or the parent of a minor, agreed to share the footage and
@@ -16,7 +16,6 @@ import { bookHref } from "@/lib/config";
  *
  * Already on the site before this section existed (so treated as known):
  *  - adult: the seated good morning progression and its before/after caption
- *  - youth: the clip's label, "from ankle pain to playing lacrosse confidently"
  */
 type Story = {
   who: string;
@@ -41,16 +40,6 @@ const STORIES: Story[] = [
       "From a light dumbbell and a cautious hinge to a loaded barbell with confident control.",
     permission: false, // PLACEHOLDER: set true once Diana and the client agree
   },
-  {
-    who: "Youth athlete",
-    video: "/videos/ankle-to-lacrosse.mp4",
-    poster: "/videos/ankle-to-lacrosse.jpg",
-    label: "Youth athlete: from ankle pain to playing lacrosse confidently",
-    wanted: "To get back to playing lacrosse.",
-    worked: null, // PLACEHOLDER: what Diana worked on with this athlete
-    changed: "From ankle pain to playing lacrosse confidently.",
-    permission: false, // PLACEHOLDER: parent/guardian and Diana agree
-  },
 ];
 
 const TBD = "[Diana to confirm]";
@@ -64,11 +53,11 @@ export default function Stories() {
     <Section id="stories" tone="warm" border="y" labelledBy="stories-heading">
       <SectionHeading
         id="stories-heading"
-        eyebrow="Client stories"
+        eyebrow="Client story"
         title="What training with Diana looks like"
-        intro="Two real clients, what they wanted to get back to, and what changed."
+        intro="A real client, what they wanted to get back to, and what changed."
       />
-      <div className="rail mt-12 md:[grid-template-columns:repeat(2,minmax(0,1fr))] md:gap-8">
+      <div className="rail mt-12 md:[grid-template-columns:minmax(0,28rem)] md:justify-center">
         {STORIES.map((s, i) => (
           <Reveal key={s.who} delay={i * 100} className="h-full md:!flex-none">
             <article className="lift flex h-full flex-col gap-5 rounded-3xl border border-line bg-white p-5 shadow-card sm:p-6">
@@ -77,7 +66,7 @@ export default function Stories() {
               </div>
               <h3 className="font-heading text-xl text-brand">
                 <span className="mr-2 inline-block rounded-full bg-coral-deep px-3 py-0.5 align-middle text-xs font-bold uppercase tracking-wider text-white">
-                  {i === 0 ? "Adult" : "Youth"}
+                  Adult
                 </span>
                 {s.who}
               </h3>

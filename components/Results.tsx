@@ -23,14 +23,7 @@ type ResultClip =
   | { file: string; poster?: string; label: string; instagram?: never }
   | { instagram: string; file?: never; poster?: never; label?: never };
 
-const VIDEOS: ResultClip[] = [
-  // The progression and lacrosse clips now live in the Stories section under the hero.
-  {
-    file: "/videos/youth-athlete.mp4",
-    poster: "/videos/youth-athlete.jpg",
-    label: "A young athlete talks about recovering from wrist pain and getting faster",
-  },
-];
+const VIDEOS: ResultClip[] = [];
 
 function toEmbedUrl(url: string) {
   return url.replace(/\/+$/, "") + "/embed/";

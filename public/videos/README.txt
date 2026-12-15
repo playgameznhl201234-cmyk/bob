@@ -1,16 +1,14 @@
 Self-hosted client-result videos
 ================================
 
-All three result clips are served from this folder, so they play inline on
+The adult result clip is served from this folder, so they play inline on
 the site — no external link, no Instagram branding, no dependency on posts
 staying public.
 
   progression.mp4        43s  before/after exercise progression
-  ankle-to-lacrosse.mp4  12s  client result: ankle pain -> lacrosse
-  youth-athlete.mp4      67s  young athlete interview
 
-Each has a matching .jpg poster (the still shown before you press play).
-They're listed in the VIDEOS array in components/Results.tsx.
+It has a matching .jpg poster (the still shown before you press play).
+It is used in components/Stories.tsx. (Youth videos were removed on request.)
 
 To add or replace one:
   1. Put the .mp4 (and ideally a .jpg poster) in this folder
