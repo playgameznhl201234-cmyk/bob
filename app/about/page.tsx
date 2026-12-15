@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import SubPage from "@/components/SubPage";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import BrandName from "@/components/BrandName";
+import TrainerBadge from "@/components/TrainerBadge";
 import { bookHref } from "@/lib/config";
 import { NOT_MEDICAL } from "@/lib/goals";
 
@@ -19,14 +19,7 @@ export default function AboutPage() {
   return (
     <SubPage>
       <Section labelledBy="about-page-heading" innerClassName="grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <Image
-          src="/images/diana.jpg"
-          alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
-          width={960}
-          height={1120}
-          priority
-          className="mx-auto aspect-[6/7] w-full max-w-sm rounded-2xl border border-line object-cover shadow-card"
-        />
+        <TrainerBadge />
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-teal-ink">Meet the trainer</p>
           <h1 id="about-page-heading" className="mt-3 font-heading text-h2 text-balance text-brand">

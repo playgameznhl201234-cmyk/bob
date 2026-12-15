@@ -1,4 +1,7 @@
-import Reveal from "./Reveal";
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 
@@ -21,9 +24,21 @@ const STEPS = [
   },
 ];
 
+/**
+ * A vertical timeline: a line fills as you scroll and each step's card sits on
+ * alternating sides on wide screens (one column on phones). Same four steps as
+ * before; the look is inspired by a scroll-animated timeline on 21st.dev, written
+ * from scratch for this site. The line is a scaled bar (compositor only) and is
+ * simply full for anyone who asked for less motion.
+ */
 export default function HowItWorks() {
+  const list = useRef<HTMLOListElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 75%", "end 60%"] });
+  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <Section id="how-it-works" labelledBy="how-heading">
+    <Section id="how-it-works" labelledBy="how-heading" width="prose">
       <SectionHeading
         id="how-heading"
         eyebrow="The method"
@@ -31,24 +46,27 @@ export default function HowItWorks() {
         intro="A simple, supportive process — the same caring approach for every client, always meeting you exactly where you are."
       />
 
-      <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ol ref={list} className="relative mt-14">
+        {/* track + progress line */}
+        <span aria-hidden="true" className="absolute bottom-3 left-[1.375rem] top-3 w-0.5 bg-line md:left-1/2 md:-translate-x-1/2" />
+        <motion.span
+          aria-hidden="true"
+          style={reduce ? undefined : { scaleY: fill }}
+          className="absolute bottom-3 left-[1.375rem] top-3 w-0.5 origin-top bg-teal-deep md:left-1/2 md:-translate-x-1/2"
+        />
         {STEPS.map((step, i) => (
-          <Reveal key={step.title} delay={i * 100} className="h-full">
-            <li className="lift h-full rounded-2xl border border-line bg-cream-deep p-7 shadow-card">
-              <span
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-brand font-heading text-lg text-white"
-                aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <h3 className="mt-5 font-heading text-xl text-brand">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-                {step.body}
-              </p>
-            </li>
-          </Reveal>
+          <li key={step.title} className="relative pb-10 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-1 flex h-11 w-11 items-center justify-center rounded-full border-4 border-cream bg-brand font-heading text-lg text-white shadow-card md:left-1/2 md:-translate-x-1/2"
+            >
+              {i + 1}
+            </span>
+            <div className={`lift rounded-2xl border border-line bg-white p-6 shadow-card ${i % 2 === 0 ? "md:col-start-1 md:text-right" : "md:col-start-2"}`}>
+              <h3 className="font-heading text-xl text-brand">{step.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{step.body}</p>
+            </div>
+          </li>
         ))}
       </ol>
     </Section>
