@@ -9,17 +9,20 @@ import { bookHref } from "@/lib/config";
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#services", label: "Services" },
-  { href: "#results", label: "Results" },
-  { href: "#about", label: "About" },
+  { href: "/help", label: "What we help with" },
+  { href: "/about", label: "Meet Diana" },
+  { href: "/questions", label: "Questions" },
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Header() {
+/** `home` is false on inner pages, so the section links point back to the home page. */
+export default function Header({ home = true }: { home?: boolean }) {
+  const to = (href: string) => (!home && href.startsWith("#") ? `/${href}` : href);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((link) =>
+    const sections = NAV_LINKS.filter((l) => l.href.startsWith("#")).map((link) =>
       document.getElementById(link.href.slice(1)),
     ).filter((el): el is HTMLElement => el !== null);
     const observer = new IntersectionObserver(
@@ -38,7 +41,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
-          href="#home"
+          href={to("#home")}
           aria-label="PainFreeDiana — back to top"
           className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           onClick={() => setOpen(false)}
@@ -46,13 +49,13 @@ export default function Header() {
           <Logo />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.href.slice(1);
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={to(link.href)}
                 aria-current={isActive ? "true" : undefined}
                 className={`rounded px-1 py-2 text-sm font-semibold transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
                   isActive
@@ -123,7 +126,7 @@ export default function Header() {
                   return (
                     <li key={link.href}>
                       <a
-                        href={link.href}
+                        href={to(link.href)}
                         aria-current={isActive ? "true" : undefined}
                         className={`block rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-cream-deep hover:text-brand ${
                           isActive ? "text-brand" : "text-ink"

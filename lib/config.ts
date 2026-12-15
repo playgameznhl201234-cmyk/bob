@@ -26,8 +26,7 @@ export const siteConfig = {
   // Left unset, every booking button falls back to the contact form.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   /**
-   * Intro video for the hero. While `src` is empty the hero shows Diana's
-   * photo and a "coming soon" note, with no play button. After filming, drop
+   * Intro video for the hero. While `src` is empty the hero shows a studio photo, with no play button. After filming, drop
    * the file in public/videos/, set `src` (and a `poster` frame), and re-time
    * public/videos/intro-captions.vtt to the real audio.
    */
@@ -35,15 +34,6 @@ export const siteConfig = {
     src: "",
     poster: "/images/diana.jpg",
     captions: "/videos/intro-captions.vtt",
-  },
-  /**
-   * Stand-in shown in the hero's video frame until the intro above is filmed:
-   * a real, self-hosted coaching clip (the lightest of the three, ~5 MB).
-   */
-  heroClip: {
-    src: "/videos/ankle-to-lacrosse.mp4",
-    poster: "/videos/ankle-to-lacrosse.jpg",
-    label: "Real coaching: a young athlete's ankle recovery and return to lacrosse",
   },
   /** Real studio photos for the "your first visit" walkthrough (no address or location data). */
   firstVisitPhotos: [

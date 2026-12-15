@@ -28,7 +28,7 @@ export default function Services() {
         <motion.article
           whileHover={{ y: -4 }}
           transition={{ type: "spring", stiffness: 300, damping: 22 }}
-          className="mx-auto mt-12 max-w-2xl rounded-2xl border border-line bg-white p-8 shadow-card"
+          className="lift mx-auto mt-12 max-w-2xl rounded-2xl border border-line bg-white p-8 shadow-card"
         >
           <span
             className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand"

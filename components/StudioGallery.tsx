@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Reveal from "./Reveal";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import { siteConfig } from "@/lib/config";
@@ -13,18 +13,20 @@ const CAPTIONS = [
   "A squat rack with rings and cables, a bench and a sled. The PainFreeDiana sign is on the wall.",
 ];
 
+/**
+ * The studio as an image accordion: tap or hover a photo and it opens wide while the
+ * other folds back. The whole frame also grows from inset to full width as it scrolls
+ * into view (skipped for anyone who asked for less motion).
+ */
 export default function StudioGallery() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
-  const [open, setOpen] = useState(0);
   const photos = siteConfig.firstVisitPhotos;
+  const [active, setActive] = useState(0);
+  const frame = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
-  const show = (i: number, el: HTMLElement) => {
-    opener.current = el;
-    setOpen(i);
-    dialogRef.current?.showModal(); // native dialog: Escape, focus trap, inert page
-  };
-  const close = () => dialogRef.current?.close();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "center center"] });
+  const width = useTransform(scrollYProgress, [0, 1], ["84%", "100%"]);
+  const radius = useTransform(scrollYProgress, [0, 1], [32, 16]);
 
   return (
     <Section id="studio" tone="night" labelledBy="studio-heading">
@@ -33,62 +35,46 @@ export default function StudioGallery() {
         tone="onBrand"
         eyebrow="The studio"
         title="Where you will train"
-        intro="Tap a photo to see it larger."
+        intro="Tap a photo to open it."
       />
-      <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-6">
-        {photos.map((photo, i) => (
-          <Reveal key={photo.src} delay={i * 120}>
-            <figure>
+      <div ref={frame} className="mt-12 flex justify-center">
+        <motion.div
+          style={reduce ? undefined : { width, borderRadius: radius }}
+          className="flex h-[34rem] w-full flex-col gap-3 overflow-hidden md:h-[30rem] md:flex-row"
+        >
+          {photos.map((photo, i) => {
+            const open = active === i;
+            return (
               <button
+                key={photo.src}
                 type="button"
-                onClick={(e) => show(i, e.currentTarget)}
-                aria-label={`Enlarge photo: ${photo.alt}`}
-                className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/15 bg-night-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
+                aria-pressed={open}
+                aria-label={`${open ? "Showing" : "Open"} photo ${i + 1}: ${photo.alt}`}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+                className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-night-soft text-left motion-safe:transition-[flex-grow] motion-safe:duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal ${
+                  open ? "grow-[3]" : "grow"
+                } flex-1 basis-0`}
               >
                 <Image
                   src={photo.src}
                   alt=""
                   fill
-                  sizes="(min-width: 1152px) 560px, (min-width: 768px) 45vw, 100vw"
-                  className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]"
+                  sizes="(min-width: 1152px) 800px, 100vw"
+                  className={`object-cover motion-safe:transition-transform motion-safe:duration-700 ${open ? "scale-100" : "scale-110"}`}
                 />
+                <span
+                  className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent p-5 text-[15px] leading-relaxed text-white motion-safe:transition-opacity motion-safe:duration-300 ${
+                    open ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  {CAPTIONS[i]}
+                </span>
               </button>
-              <figcaption className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
-                {CAPTIONS[i]}
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
+            );
+          })}
+        </motion.div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        aria-label="Studio photo"
-        onClose={() => opener.current?.focus()}
-        onClick={(e) => e.target === e.currentTarget && close()}
-        className="m-auto max-h-[100dvh] w-full max-w-5xl bg-transparent p-3 text-white backdrop:bg-night/95 sm:p-6"
-      >
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-night-soft">
-          <Image
-            src={photos[open].src}
-            alt={photos[open].alt}
-            fill
-            sizes="(min-width: 1024px) 1024px, 100vw"
-            className="object-contain"
-          />
-        </div>
-        <div className="mt-3 flex items-start justify-between gap-4">
-          <p className="text-sm leading-relaxed text-white/85">{CAPTIONS[open]}</p>
-          <button
-            type="button"
-            onClick={close}
-            autoFocus
-            className="shrink-0 rounded-full bg-coral-deep px-5 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Close
-          </button>
-        </div>
-      </dialog>
     </Section>
   );
 }

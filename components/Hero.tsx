@@ -1,6 +1,7 @@
 import Button from "./ui/Button";
 import CountUp from "./CountUp";
 import IntroVideo from "./IntroVideo";
+import RotatingWord from "./RotatingWord";
 import { bookHref } from "@/lib/config";
 import type { GoogleRating } from "@/lib/google-reviews";
 
@@ -12,8 +13,8 @@ const PROOF = [
 
 /**
  * Night-blue hero: headline and booking button first (so booking never depends
- * on the video), the focal video beside it on desktop and directly below on
- * phones. Entrance uses CSS keyframes that start visible (see .rise), so the
+ * on the video), the focal frame (studio photo, video once filmed) beside it on desktop and
+ * directly below on phones. Entrance uses CSS keyframes that start visible (see .rise), so the
  * copy can never be stuck hidden.
  */
 export default function Hero({ googleRating }: { googleRating?: GoogleRating | null }) {
@@ -40,9 +41,10 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
             id="hero-heading"
             className="rise mt-6 font-heading text-display text-white [--d:100ms] sm:text-[3.25rem] lg:text-[3.6rem]"
           >
-            Build strength and move with{" "}
+            <span className="sr-only">Build strength and move with more confidence</span>
+            <span aria-hidden="true">Build strength and move with{" "}</span>
             <span className="relative inline-block whitespace-nowrap">
-              <span className="shimmer text-teal">more confidence</span>
+              <RotatingWord words={["more confidence", "more freedom", "more ease"]} />
               <svg
                 aria-hidden="true"
                 viewBox="0 0 200 12"
