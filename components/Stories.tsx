@@ -1,3 +1,4 @@
+/* NOT RENDERED: its media was removed until each client (or a parent) has agreed in writing. */
 import Reveal from "./Reveal";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";

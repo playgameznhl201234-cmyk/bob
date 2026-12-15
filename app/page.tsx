@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Stories from "@/components/Stories";
 import StudioGallery from "@/components/StudioGallery";
 import Testimonials from "@/components/Testimonials";
 import GoalCards from "@/components/GoalCards";
@@ -8,7 +7,6 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import HowItWorks from "@/components/HowItWorks";
 import Services from "@/components/Services";
-import Results from "@/components/Results";
 import CtaBanner from "@/components/CtaBanner";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
@@ -79,12 +77,10 @@ export default async function Home() {
           />
           <GoalCards heading="h3" />
         </Section>
-        <Stories />
         <Testimonials />
         <StudioGallery />
         <HowItWorks />
         <Services />
-        <Results />
         <About />
         <CtaBanner />
         <FAQ />

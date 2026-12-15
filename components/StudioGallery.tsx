@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/config";
 
 // Captions name only what is visible in each photo, in the same order as the config.
 const CAPTIONS = [
-  "Dumbbells, an air bike and treadmills, with a turf lane beside them.",
+  "Dumbbells, an air bike and treadmills on an open rubber floor.",
   "A squat rack with rings and cables, a bench and a sled. The PainFreeDiana sign is on the wall.",
 ];
 

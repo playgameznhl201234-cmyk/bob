@@ -37,7 +37,7 @@ export const siteConfig = {
   },
   /** Real studio photos for the "your first visit" walkthrough (no address or location data). */
   firstVisitPhotos: [
-    { src: "/images/studio-1.webp", alt: "The studio: dumbbell rack, air bike, treadmills, rubber floor and turf lane" },
+    { src: "/images/studio-1.webp", alt: "The studio: dumbbell rack, air bike, treadmills and rubber floor" },
     { src: "/images/studio-2.webp", alt: "The studio: squat rack with rings and cables, bench, sled and turf lane under the PainFreeDiana sign" },
   ],
   location: "Saskatoon, SK, Canada",
