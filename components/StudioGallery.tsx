@@ -28,10 +28,9 @@ export default function StudioGallery() {
   const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
 
   return (
-    <Section id="studio" tone="night" labelledBy="studio-heading">
+    <Section id="studio" tone="warm" labelledBy="studio-heading">
       <SectionHeading
         id="studio-heading"
-        tone="onBrand"
         eyebrow="The studio"
         title="Where you will train"
         intro="Tap a photo to open it."
@@ -51,7 +50,7 @@ export default function StudioGallery() {
                 aria-label={`${open ? "Showing" : "Open"} photo ${i + 1}: ${photo.alt}`}
                 onClick={() => setActive(i)}
                 onMouseEnter={() => setActive(i)}
-                className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-night-soft text-left motion-safe:transition-[flex-grow] motion-safe:duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal ${
+                className={`group relative min-h-0 min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-line bg-cream-deep text-left motion-safe:transition-[flex-grow] motion-safe:duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
                   open ? "grow-[3]" : "grow"
                 } flex-1 basis-0`}
               >

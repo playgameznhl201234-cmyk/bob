@@ -61,7 +61,7 @@ export default async function GoalPage({ params }: Props) {
         </div>
 
         <div className="mt-10 rounded-2xl bg-cream-deep p-7">
-          <h2 className="font-heading text-xl text-brand">Your first step is free</h2>
+          <h2 className="font-heading text-xl text-brand-deep">Your first step is free</h2>
           <p className="mt-2 leading-relaxed text-ink-soft">
             A 30-minute session in person in Saskatoon. Diana asks about your goals, watches how you move, and
             outlines your first four weeks, whether or not you train with her.

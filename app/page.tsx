@@ -14,7 +14,6 @@ import Consultation from "@/components/Consultation";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import StickyBookBar from "@/components/StickyBookBar";
-import ConsultPopup from "@/components/ConsultPopup";
 import { siteConfig } from "@/lib/config";
 import { getGoogleRating } from "@/lib/google-reviews";
 import { FAQS } from "@/lib/faqs";
@@ -88,7 +87,6 @@ export default async function Home() {
       </main>
       <Footer />
       <StickyBookBar />
-      <ConsultPopup />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

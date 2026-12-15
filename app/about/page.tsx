@@ -27,13 +27,10 @@ export default function AboutPage() {
           </h1>
           <div className="mt-5 space-y-4 text-lead text-ink-soft">
             <p>
-              I&rsquo;m a Saskatoon-based personal trainer who specializes in one thing: helping people who hurt get
-              strong again. Young athletes rebuilding after an injury, desk workers with stubborn backs, new moms
-              rebuilding their core, and adults over 55 who refuse to slow down.
+              I&rsquo;m a Saskatoon-based personal trainer who works with people one at a time: young athletes training for their sport, desk workers with stiff backs, new moms, and adults over 55 who refuse to slow down. I coach in English and Ukrainian.
             </p>
             <p>
-              A lot of my work is with teens and youth athletes, coming back from a sports injury or building the
-              strength and movement quality that prevents the next one. Parents tell me the confidence their kids gain
+              A lot of my work is with teens and youth athletes, building strength and movement quality for their sport. Parents tell me the confidence their kids gain
               matters as much as the physical progress.
             </p>
             <p>

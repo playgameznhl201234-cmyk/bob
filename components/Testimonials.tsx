@@ -1,5 +1,3 @@
-import Reveal from "./Reveal";
-
 /* Real client testimonials. To add more, copy an entry and keep the format
    (quote + first name and last initial). */
 const TESTIMONIALS = [
@@ -29,35 +27,16 @@ export default function Testimonials() {
       >
         What clients say
       </h2>
-      <Reveal>
-        <div className="marquee" aria-label="Client testimonials">
-          {/* The list is repeated so the loop is seamless; the copies are
-              hidden from screen readers. */}
-          <ul className="marquee-track">
-            {[
-              ...TESTIMONIALS,
-              ...TESTIMONIALS,
-              ...TESTIMONIALS,
-              ...TESTIMONIALS,
-            ].map((t, i) => (
-              <li
-                key={i}
-                aria-hidden={i >= TESTIMONIALS.length || undefined}
-                className="lift mr-4 flex w-80 shrink-0 rounded-2xl border border-line bg-cream-deep p-6 shadow-card sm:w-96"
-              >
-                <blockquote className="flex flex-col gap-3">
-                  <p className="text-[15px] leading-relaxed text-ink">
-                    “{t.quote}”
-                  </p>
-                  <footer className="text-sm font-bold text-teal-ink">
-                    — {t.name}
-                  </footer>
-                </blockquote>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
+      <ul className="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 md:grid-cols-3">
+        {TESTIMONIALS.map((t) => (
+          <li key={t.name}>
+            <blockquote className="flex h-full flex-col justify-between gap-5 rounded-2xl border border-line bg-white p-6 shadow-card">
+              <p className="leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</p>
+              <footer className="font-bold text-teal-ink">{t.name}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

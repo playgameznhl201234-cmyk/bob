@@ -14,7 +14,7 @@ export default function TrainerBadge() {
       <div className="lift overflow-hidden rounded-3xl border border-line bg-white shadow-float">
         <div className="mx-auto -mt-0 h-3 w-16 rounded-b-full bg-cream-deeper" aria-hidden="true" />
         <Image
-          src="/images/diana.jpg"
+          src="/images/diana-portrait.jpg"
           alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
           width={816}
           height={952}

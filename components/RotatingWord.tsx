@@ -32,7 +32,7 @@ export default function RotatingWord({ words }: { words: string[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -14 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="col-start-1 row-start-1 whitespace-nowrap text-teal"
+          className="col-start-1 row-start-1 whitespace-nowrap text-teal-deep"
         >
           {words[i]}
         </motion.span>

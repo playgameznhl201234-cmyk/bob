@@ -30,7 +30,7 @@ function tooMany(ip: string) {
   return recent.length > MAX_HITS;
 }
 
-const LIMITS = { name: 100, email: 150, phone: 40, goal: 150, preferred_time: 150, message: 2000 };
+const LIMITS = { name: 100, email: 150, message: 2000 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
@@ -100,11 +100,8 @@ export async function POST(request: Request) {
   const payload = {
     name: body.name ?? "",
     email: body.email ?? "",
-    phone: body.phone ?? "",
-    goal: body.goal ?? "",
-    preferred_time: body.preferred_time ?? "",
     message: body.message ?? "",
-    _subject: "New free session request — PainFreeDiana website",
+    _subject: "New message — PainFreeDiana website",
   };
 
   try {

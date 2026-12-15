@@ -18,7 +18,7 @@ export const FAQS = [
   {
     question: "What happens in the free 30-minute session?",
     answer:
-      "Thirty minutes, in person in Saskatoon: we talk through your pain history and goals, look at how you move, and you leave with an outline of what your first four weeks would look like — whether or not we end up working together.",
+      "Thirty minutes, in person in Saskatoon: we talk about your goals, look at how you move, and you leave with an outline of what your first four weeks would look like — whether or not we end up working together.",
   },
   {
     question: "How much does coaching cost?",
@@ -28,11 +28,15 @@ export const FAQS = [
   {
     question: "Do you train teens and youth athletes?",
     answer:
-      "Yes — a lot of my work is with young athletes recovering from a sports injury or building the strength and movement quality that prevents the next one. Sessions for minors are arranged with a parent or guardian.",
+      "Yes — a lot of my work is with young athletes recovering from a sports injury or building the strength and movement quality for their sport. Sessions for minors are arranged with a parent or guardian.",
   },
   {
     question: "Where do sessions happen?",
     answer:
       "In person, in Saskatoon. Once you reach out, we'll text you the exact time and location details for your session.",
+  },
+  {
+    question: "What languages do you coach in?",
+    answer: "English and Ukrainian.",
   },
 ];

@@ -5,15 +5,18 @@
    The `tone="light"` variant is used on the dark footer. */
 export default function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/logo.png"
-      alt="PainFreeDiana"
-      width={268}
-      height={246}
-      className={`h-11 w-auto sm:h-12 ${
-        tone === "light" ? "brightness-0 invert" : ""
-      }`}
-    />
+    <span className="flex items-center gap-2.5">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logo.png"
+        alt=""
+        width={268}
+        height={246}
+        className={`h-10 w-auto sm:h-11 ${tone === "light" ? "brightness-0 invert" : ""}`}
+      />
+      <span className={`text-lg font-bold ${tone === "light" ? "text-cream" : "text-brand"}`}>
+        PainFreeDiana
+      </span>
+    </span>
   );
 }

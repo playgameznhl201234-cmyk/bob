@@ -12,22 +12,6 @@ import { openConsentSettings, useConsent } from "@/lib/consent";
 // to the built-in slide-to-verify check. See README "Google reCAPTCHA".
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
 
-const GOALS = [
-  "Recover from an injury",
-  "Live a pain-free life",
-  "Move better & train smarter",
-  "Build strength & real ability",
-  "Something else",
-];
-
-const TIMES = [
-  "Weekday mornings",
-  "Weekday afternoons",
-  "Weekday evenings",
-  "Weekends",
-  "Flexible — whatever works",
-];
-
 type Status = "idle" | "sending" | "success" | "mailto";
 
 const inputClasses =
@@ -35,13 +19,10 @@ const inputClasses =
 
 /** Compose a mailto: link to Diana's inbox from the submitted fields. */
 function buildMailtoUrl(data: FormData) {
-  const subject = "Free session request — PainFreeDiana website";
+  const subject = "Message — PainFreeDiana website";
   const body = [
     `Name: ${data.get("name") ?? ""}`,
     `Email: ${data.get("email") ?? ""}`,
-    `Phone: ${data.get("phone") ?? ""}`,
-    `Main goal: ${data.get("goal") ?? ""}`,
-    `Preferred time: ${data.get("preferred_time") ?? ""}`,
     "",
     String(data.get("message") ?? ""),
   ].join("\n");
@@ -104,9 +85,6 @@ export default function ContactForm() {
             token: recaptchaToken,
             name: data.get("name"),
             email: data.get("email"),
-            phone: data.get("phone"),
-            goal: data.get("goal"),
-            preferred_time: data.get("preferred_time"),
             message: data.get("message"),
           }),
         });
@@ -178,8 +156,7 @@ export default function ContactForm() {
           Thanks{firstName ? `, ${firstName}` : ""}!
         </h3>
         <p className="max-w-sm leading-relaxed text-ink-soft">
-          Your request is in. I’ll get back to you within one business day to
-          set up your free session.
+          Your message is on its way. I’ll get back to you within one business day.
         </p>
         <button
           type="button"
@@ -199,14 +176,14 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
-      aria-label="Request a free session"
+      aria-label="Send Diana a message"
     >
       {/* FormSubmit extras: subject line for the notification email +
           honeypot field for spam protection */}
       <input
         type="hidden"
         name="_subject"
-        value="New free session request — PainFreeDiana website"
+        value="New message — PainFreeDiana website"
       />
       <input
         type="text"
@@ -236,92 +213,22 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-1.5 block text-sm font-semibold text-ink"
-            >
-              Email <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="you@example.com"
-              className={inputClasses}
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="phone"
-              className="mb-1.5 block text-sm font-semibold text-ink"
-            >
-              Phone <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              required
-              autoComplete="tel"
-              placeholder="(306) 555-0123"
-              className={inputClasses}
-            />
-          </div>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="goal"
-              className="mb-1.5 block text-sm font-semibold text-ink"
-            >
-              Main goal <span aria-hidden="true">*</span>
-            </label>
-            <select
-              id="goal"
-              name="goal"
-              required
-              defaultValue=""
-              className={`${inputClasses} cursor-pointer`}
-            >
-              <option value="" disabled>
-                Choose a goal…
-              </option>
-              {GOALS.map((goal) => (
-                <option key={goal} value={goal}>
-                  {goal}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label
-              htmlFor="preferred-time"
-              className="mb-1.5 block text-sm font-semibold text-ink"
-            >
-              Preferred time <span aria-hidden="true">*</span>
-            </label>
-            <select
-              id="preferred-time"
-              name="preferred_time"
-              required
-              defaultValue=""
-              className={`${inputClasses} cursor-pointer`}
-            >
-              <option value="" disabled>
-                Choose a time…
-              </option>
-              {TIMES.map((time) => (
-                <option key={time} value={time}>
-                  {time}
-                </option>
-              ))}
-            </select>
-          </div>
+        <div>
+          <label
+            htmlFor="email"
+            className="mb-1.5 block text-sm font-semibold text-ink"
+          >
+            Email <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@example.com"
+            className={inputClasses}
+          />
         </div>
 
         <div>
@@ -329,16 +236,19 @@ export default function ContactForm() {
             htmlFor="message"
             className="mb-1.5 block text-sm font-semibold text-ink"
           >
-            Anything else?{" "}
-            <span className="font-normal text-ink-soft">(optional)</span>
+            Message <span aria-hidden="true">*</span>
           </label>
           <textarea
             id="message"
             name="message"
-            rows={3}
-            placeholder="Injuries, pain history, questions — anything you'd like me to know."
+            rows={5}
+            required
+            aria-describedby="message-note"
             className={inputClasses}
           />
+          <p id="message-note" className="mt-2 text-sm text-ink-soft">
+            Please leave out health details. You can talk about those in person.
+          </p>
         </div>
 
         {useRecaptcha ? (
@@ -375,7 +285,7 @@ export default function ContactForm() {
             role="status"
             className="rounded-lg border border-teal-deep/30 bg-teal/10 px-4 py-3 text-sm font-medium leading-relaxed text-teal-ink"
           >
-            Your email app should have opened with your request ready to go —
+            Your email app should have opened with your message ready to go —
             just press send. If it didn’t open, please try the form again in a
             moment, or send me a message on{" "}
             <a
@@ -396,12 +306,11 @@ export default function ContactForm() {
           disabled={status === "sending"}
           className="w-full disabled:cursor-wait"
         >
-          {status === "sending" ? "Sending…" : "Request my free session"}
+          {status === "sending" ? "Sending…" : "Send message"}
         </Button>
 
         <p className="text-center text-sm leading-relaxed text-ink-soft">
-          No spam, no sales pressure — your details are only used to get back
-          to you about your session. See our{" "}
+          Your details are only used to reply to you. See our{" "}
           <a
             href="/privacy"
             className="underline underline-offset-2 hover:text-brand"

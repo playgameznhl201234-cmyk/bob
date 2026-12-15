@@ -43,8 +43,8 @@ export default function LegalPage({
           © {new Date().getFullYear()} {siteConfig.businessName} ·{" "}
           {siteConfig.trainerName} · {siteConfig.location} · All rights
           reserved. · <Link href="/privacy" className="underline">Privacy policy</Link> ·{" "}
-          <Link href="/terms" className="underline">Terms &amp; conditions</Link> ·{" "}
-          <CookieSettingsLink className="cursor-pointer underline" />
+          <Link href="/terms" className="underline">Terms &amp; conditions</Link>
+          {siteConfig.recaptcha && <> · <CookieSettingsLink className="cursor-pointer underline" /></>}
         </div>
       </footer>
     </>

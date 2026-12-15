@@ -16,7 +16,7 @@ export const metadata: Metadata = {
    added later (and add the matching toggle in components/CookieConsent). */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="December 11, 2026">
+    <LegalPage title="Privacy policy" updated="December 15, 2026">
       <p>
         This policy explains what personal information{" "}
         <strong>{siteConfig.businessName}</strong> ({siteConfig.trainerName},{" "}
@@ -27,10 +27,10 @@ export default function PrivacyPage() {
 
       <h2>What we collect</h2>
       <p>
-        The only personal information we collect is what you type in: on the
-        contact form or the free-session booking page, that is your name,
-        email address, phone number, what you would like to work on, a time you
-        choose, and anything you add in the message or notes field. If a
+        The only personal information we collect is what you type in. On the
+        contact form that is your name, email address and message. On the
+        free-session booking page it is your name, email address, phone number,
+        what you would like to work on, the time you choose, and any note you add. If a
         parent or guardian books for a young person, we also collect the young
         person&rsquo;s name and age and the parent or guardian&rsquo;s name. We do
         not collect health information through this website, so please do not
@@ -76,11 +76,12 @@ export default function PrivacyPage() {
 
       <h2>Cookies and similar technologies</h2>
       <p>
-        This site does not use advertising or analytics cookies. It stores two
-        small items on your device that it needs to work: your cookie choice,
-        and whether you closed the booking pop-up. These are strictly
-        necessary and always on.
+        This site does not use advertising or analytics cookies.{" "}
+        {siteConfig.recaptcha
+          ? "It stores one small item on your device: your cookie choice."
+          : "It does not store anything on your device."}
       </p>
+      {siteConfig.recaptcha && (
       <p>
         One optional service is available and is <strong>off until you
         allow it</strong>: Google reCAPTCHA, a spam check on the contact form.
@@ -97,6 +98,7 @@ export default function PrivacyPage() {
         sent to Google. You can change your choice at any time with the{" "}
         <strong>Cookie settings</strong> link at the bottom of every page.
       </p>
+      )}
       <p>
         Links to our Instagram and Facebook profiles take you to those
         platforms, which have their own policies.

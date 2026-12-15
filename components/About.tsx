@@ -28,7 +28,7 @@ export default function About() {
     >
       <Reveal>
         <Image
-          src="/images/diana.jpg"
+          src="/images/diana-portrait.jpg"
           alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
           width={816}
           height={952}
@@ -47,16 +47,10 @@ export default function About() {
               and personalize it (years of experience, backstory, etc.) */}
           <div className="mt-5 space-y-4 text-lead text-ink-soft">
             <p>
-              I’m a Saskatoon-based personal trainer who specializes in one
-              thing: helping people who hurt get strong again. Young
-              athletes rebuilding after an injury, desk workers with
-              stubborn backs, new moms rebuilding their core, and adults
-              over 55 who refuse to slow down.
+              I’m a Saskatoon-based personal trainer who works with people one at a time: young athletes training for their sport, desk workers with stiff backs, new moms, and adults over 55 who refuse to slow down. I coach in English and Ukrainian.
             </p>
             <p>
-              A lot of my work is with teens and youth athletes — coming
-              back from a sports injury, or building the strength and
-              movement quality that prevents the next one. Parents tell me
+              A lot of my work is with teens and youth athletes, building strength and movement quality for their sport. Parents tell me
               the confidence their kids gain matters as much as the
               physical progress.
             </p>

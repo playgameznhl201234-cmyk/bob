@@ -153,9 +153,11 @@ export default function Footer() {
             ·{" "}
             <Link href="/terms" className="inline-flex min-h-11 items-center underline hover:text-teal">
               Terms
-            </Link>{" "}
-            ·{" "}
-            <CookieSettingsLink className="inline-block cursor-pointer py-2 underline hover:text-teal" />
+            </Link>
+            {siteConfig.recaptcha && " · "}
+            {siteConfig.recaptcha && (
+              <CookieSettingsLink className="inline-block cursor-pointer py-2 underline hover:text-teal" />
+            )}
           </p>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-cream/70">
             The content on this website is provided for general information

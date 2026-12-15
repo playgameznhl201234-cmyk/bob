@@ -4,7 +4,7 @@
   /* Brand palette — sampled from the PainFreeDiana logo */
   --color-brand: #1d6fa5; /* deep ocean blue */
   --color-brand-deep: #15577f;
-  --color-brand-ink: #0b2432; /* footer + night: one deep navy across the page */
+  --color-brand-ink: #12303f;
   --color-teal: #2fd5c8; /* bright turquoise — decorative accents only */
   --color-teal-deep: #0f8c81;
   --color-teal-ink: #0b6e66; /* accessible teal for text on cream */
@@ -12,28 +12,25 @@
      the cream is now a deliberate accent band rather than a wash over
      everything — content sits on the quiet tone, warmth marks the sections
      that should stand out. */
-  --color-cream: #fbfdfe; /* page surface: cool, clean white */
-  --color-cream-deep: #eaf4f8; /* mist: alternating band */
-  --color-cream-deeper: #d9ecf3; /* deepest mist band */
-  --color-ink: #14293a; /* body text: navy */
-  --color-ink-soft: #476072; /* secondary text */
+  --color-cream: #f8f3ea;
+  --color-cream-deep: #efe7d7;
+  --color-cream-deeper: #efe7d7;
+  --color-ink: #22333e;
+  --color-ink-soft: #51626d;
 
   /* Hairlines. Previously every border was ink at 10% alpha, which reads as
      grey over cream and slightly blue over white — the line changed colour
      depending on what was behind it. These are opaque and warm, so every
      edge on the site matches. */
-  /* Energy palette. Night is the hero's deep blue (the logo blue taken darker);
-     coral is reserved for the booking action so it is always the loudest
-     thing on screen. coral-deep (4.6:1 with white) is the one used behind
-     white text. */
-  --color-night: #0b2432;
-  --color-night-soft: #123a50;
-  --color-coral: #e8673a;
-  --color-coral-deep: #c4512a;
-  --color-coral-dark: #a64322;
+  /* Booking buttons use the original brand blue. */
+  --color-night: #12303f;
+  --color-night-soft: #1b4356;
+  --color-coral: #1d6fa5;
+  --color-coral-deep: #1d6fa5;
+  --color-coral-dark: #15577f;
 
-  --color-line: #d3e3ea;
-  --color-line-strong: #b4ccd8;
+  --color-line: #e3d9c6;
+  --color-line-strong: #cfc2a8;
 }
 
 @theme {
@@ -42,11 +39,11 @@
      shadow with a wide, very soft one — the card looks like it is resting on
      the page rather than pasted onto it. Escalate card → lift → float. */
   --shadow-card:
-    0 1px 2px rgba(11, 36, 50, 0.05), 0 12px 28px -18px rgba(11, 36, 50, 0.32);
+    0 1px 2px rgba(34, 51, 62, 0.05), 0 12px 28px -18px rgba(34, 51, 62, 0.32);
   --shadow-lift:
-    0 2px 4px rgba(11, 36, 50, 0.06), 0 22px 40px -24px rgba(11, 36, 50, 0.45);
+    0 2px 4px rgba(34, 51, 62, 0.06), 0 22px 40px -24px rgba(34, 51, 62, 0.45);
   --shadow-float:
-    0 3px 6px rgba(11, 36, 50, 0.07), 0 30px 56px -28px rgba(11, 36, 50, 0.5);
+    0 3px 6px rgba(34, 51, 62, 0.07), 0 30px 56px -28px rgba(34, 51, 62, 0.5);
 }
 
 @theme {
@@ -128,47 +125,6 @@
   ::selection {
     background: var(--color-teal-deep);
     color: #fff;
-  }
-}
-
-/* Auto-scrolling testimonial strip */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 6%,
-    black 94%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 6%,
-    black 94%,
-    transparent
-  );
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 55s linear infinite;
-  /* Keep the strip on its own compositor layer — without these hints mobile
-     browsers re-rasterise the whole row every frame and the scroll stutters. */
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -340,24 +296,11 @@
   .draw path {
     animation: none;
   }
-  .marquee {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .marquee-track {
-    animation: none;
-    will-change: auto;
-  }
   /* Keep the colour/shadow feedback, drop the movement. */
   .lift {
     transition: box-shadow 0.28s ease;
   }
   .lift:hover {
     transform: none;
-  }
-  /* the track is duplicated for the seamless loop — show one copy when static */
-  .marquee-track li[aria-hidden="true"] {
-    display: none;
   }
 }

@@ -25,10 +25,10 @@ export default function IntroVideo() {
     <div className="relative mx-auto w-full max-w-md sm:max-w-[21rem]">
       <div
         aria-hidden="true"
-        className="absolute -inset-6 rounded-[3rem] bg-teal/30 blur-3xl"
+        className="absolute -inset-6 rounded-[3rem] bg-teal/15 blur-3xl"
       />
       <div
-        className="relative aspect-[4/3] overflow-hidden sm:aspect-[4/5] rounded-[2rem] border-[6px] border-white/90 bg-night shadow-float ring-1 ring-white/20"
+        className="relative aspect-[4/3] overflow-hidden sm:aspect-[4/5] rounded-[2rem] border-[6px] border-white bg-night shadow-float ring-1 ring-white/20"
       >
         {intro.src ? (
           <>

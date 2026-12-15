@@ -9,11 +9,11 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "PainFreeDiana — Helping you move pain-free & live your best life";
+  "PainFreeDiana — Build strength and move with more confidence";
 
 const WORDMARK = "PAIN FREE";
 const SCRIPT = "Diana";
-const TAGLINE = "Helping you move pain-free & live your best life";
+const TAGLINE = "Build strength and move with more confidence";
 const SUBLINE = "One-on-one personal training · Saskatoon";
 
 /** Fetch a subsetted TTF from Google Fonts (satori can't use woff2). */

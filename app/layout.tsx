@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Lora, Raleway, Dancing_Script } from "next/font/google";
 import Providers from "@/components/Providers";
 import CookieConsent from "@/components/CookieConsent";
+import { siteConfig } from "@/lib/config";
 import "./globals.css";
 
 const lora = Lora({
@@ -26,18 +27,17 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://painfreediana.com"),
   // "./" resolves per route, so each page is canonical to itself, not to the home page.
   alternates: { canonical: "./" },
-  title: "PainFreeDiana | Personal Trainer in Saskatoon — Move Pain-Free",
+  title: "PainFreeDiana | Personal Trainer in Saskatoon",
   description:
-    "One-on-one personal training in Saskatoon with Diana Kovalenko. Supportive strength, mobility, and return-to-training coaching — helping you move pain-free, build resilience, and thrive. Book a free 30-min session.",
+    "One-on-one personal training in Saskatoon with Diana Kovalenko. Strength, mobility and returning to training, in English or Ukrainian. Book a free 30-min session.",
   keywords: [
     "personal trainer Saskatoon",
     "training after injury",
-    "pain-free movement",
     "mobility coach",
     "strength training Saskatoon",
   ],
   openGraph: {
-    title: "PainFreeDiana | Move Pain-Free, Feel Strong & Thrive",
+    title: "PainFreeDiana | Personal Trainer in Saskatoon",
     description:
       "Supportive one-on-one personal training in Saskatoon focused on training after injury, mobility, and lasting strength. Book a free 30-min session with Diana Kovalenko.",
     type: "website",
@@ -67,7 +67,7 @@ export default function RootLayout({
         </noscript>
         <Providers>
           {children}
-          <CookieConsent />
+          {siteConfig.recaptcha && <CookieConsent />}
         </Providers>
       </body>
     </html>

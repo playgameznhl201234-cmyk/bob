@@ -29,7 +29,7 @@ const base = cn(
 const variants: Record<Variant, string> = {
   primary: "bg-brand text-white shadow-card hover:bg-brand-deep hover:shadow-lift",
   outline: "border border-brand/30 text-brand hover:border-brand hover:bg-white",
-  // The booking action: coral, the loudest thing on any screen it appears on.
+  // The booking action.
   accent:
     "shine bg-coral-deep text-white shadow-card hover:bg-coral-dark hover:shadow-lift focus-visible:outline-coral",
   // Quiet companion button on the night hero.
