@@ -15,7 +15,7 @@ import StickyBookBar from "@/components/StickyBookBar";
 import { siteConfig } from "@/lib/config";
 import { FAQS } from "@/lib/faqs";
 
-/* No address or area, on purpose: location stays off the public site. */
+/* City only, on purpose: the street address stays off the public site. */
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -24,6 +24,7 @@ const structuredData = {
     "One-on-one personal training for adults and youth athletes: strength, mobility and returning to training.",
   url: siteConfig.url,
   logo: `${siteConfig.url}/logo.png`,
+  areaServed: { "@type": "City", name: "Saskatoon" },
   knowsLanguage: ["en", "uk"],
   founder: {
     "@type": "Person",

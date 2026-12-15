@@ -27,13 +27,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://painfreediana.com"),
   // "./" resolves per route, so each page is canonical to itself, not to the home page.
   alternates: { canonical: "./" },
-  title: "PainFreeDiana | One-on-one personal training",
+  title: "Personal Trainer in Saskatoon | PainFreeDiana",
   description:
-    "One-on-one personal training with Diana Kovalenko for adults and youth athletes, in English or Ukrainian. Your first 30 minutes are free.",
+    "One-on-one personal training in Saskatoon with Diana Kovalenko for adults and youth athletes, in English or Ukrainian. Your first 30 minutes are free.",
   openGraph: {
-    title: "PainFreeDiana | One-on-one personal training",
+    title: "Personal Trainer in Saskatoon | PainFreeDiana",
     description:
-      "Build strength and move with more confidence. Your first 30 minutes with Diana are free.",
+      "One-on-one personal training in Saskatoon. Your first 30 minutes with Diana are free.",
     type: "website",
     locale: "en_CA",
     siteName: "PainFreeDiana",
