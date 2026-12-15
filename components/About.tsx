@@ -30,8 +30,8 @@ export default function About() {
         <Image
           src="/images/diana.jpg"
           alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
-          width={960}
-          height={1120}
+          width={816}
+          height={952}
           className="mx-auto aspect-[6/7] w-full max-w-sm rounded-2xl border border-line object-cover shadow-card"
         />
       </Reveal>

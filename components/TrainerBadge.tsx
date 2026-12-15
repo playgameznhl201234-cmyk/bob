@@ -16,8 +16,8 @@ export default function TrainerBadge() {
         <Image
           src="/images/diana.jpg"
           alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
-          width={960}
-          height={1120}
+          width={816}
+          height={952}
           priority
           className="mt-4 aspect-[6/7] w-full object-cover"
         />
