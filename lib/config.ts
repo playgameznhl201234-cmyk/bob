@@ -45,8 +45,11 @@ export const siteConfig = {
     poster: "/videos/ankle-to-lacrosse.jpg",
     label: "Real coaching: a young athlete's ankle recovery and return to lacrosse",
   },
-  /** Photo for the "your first visit" walkthrough. Swap in a real gym photo when supplied. */
-  firstVisitPhoto: "/images/diana.jpg",
+  /** Real studio photos for the "your first visit" walkthrough (no address or location data). */
+  firstVisitPhotos: [
+    { src: "/images/studio-1.webp", alt: "The studio: dumbbell rack, air bike, treadmills, rubber floor and turf lane" },
+    { src: "/images/studio-2.webp", alt: "The studio: squat rack with rings and cables, bench, sled and turf lane under the PainFreeDiana sign" },
+  ],
   location: "Saskatoon, SK, Canada",
   instagram: "https://www.instagram.com/painfreediana/",
   facebook: "https://www.facebook.com/profile.php?id=61572342303798",

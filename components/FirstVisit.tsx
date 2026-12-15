@@ -24,14 +24,12 @@ export default function FirstVisit() {
   return (
     <Section id="first-visit" labelledBy="first-visit-heading" innerClassName="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
       <Reveal>
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-cream-deep shadow-card">
-          <Image
-            src={siteConfig.firstVisitPhoto}
-            alt="The gym in Saskatoon where Diana coaches her one-on-one sessions"
-            fill
-            sizes="(min-width: 1024px) 480px, 100vw"
-            className="object-cover object-[50%_30%]"
-          />
+        <div className="grid gap-4">
+          {siteConfig.firstVisitPhotos.map((photo) => (
+            <div key={photo.src} className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-cream-deep shadow-card">
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            </div>
+          ))}
         </div>
       </Reveal>
       <SectionHeading
