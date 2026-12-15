@@ -27,7 +27,8 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <p>
         The only personal information we collect is what you type in. On the
-        contact form that is your name, email address and message. On the
+        contact form that is your name, email address and message, plus your
+        phone number, goal and preferred time if you choose to add them. On the
         free-session booking page it is your name, email address, phone number,
         what you would like to work on, the time you choose, and any note you add. If a
         parent or guardian books for a young person, we also collect the young

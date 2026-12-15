@@ -13,7 +13,7 @@ export default function StudioGallery() {
   return (
     <Section id="studio" tone="warm" labelledBy="studio-heading">
       <SectionHeading id="studio-heading" title="Where you’ll train" intro="Tap a photo to open it." />
-      <div className="mt-10 flex h-[32rem] flex-col gap-3 md:h-[28rem] md:flex-row">
+      <div className="grow-in mt-10 flex h-[32rem] flex-col gap-3 md:h-[28rem] md:flex-row">
         {siteConfig.studioPhotos.map((photo, i) => {
           const open = active === i;
           return (

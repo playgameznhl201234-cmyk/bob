@@ -19,6 +19,27 @@ const SlideToVerify = dynamic(() => import("./SlideToVerify"), {
 // to the built-in slide-to-verify check. See README "Google reCAPTCHA".
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
 
+const GOALS = [
+  "Recover from an injury",
+  "Live a pain-free life",
+  "Move better & train smarter",
+  "Build strength & real ability",
+  "Something else",
+];
+
+const TIMES = [
+  "Weekday mornings",
+  "Weekday afternoons",
+  "Weekday evenings",
+  "Weekends",
+  "Flexible — whatever works",
+];
+
+const OPTIONS = [
+  { id: "goal", name: "goal", label: "Main goal", choose: "Choose a goal…", options: GOALS },
+  { id: "preferred-time", name: "preferred_time", label: "Preferred time", choose: "Choose a time…", options: TIMES },
+];
+
 type Status = "idle" | "sending" | "success" | "mailto";
 
 const inputClasses =
@@ -30,6 +51,9 @@ function buildMailtoUrl(data: FormData) {
   const body = [
     `Name: ${data.get("name") ?? ""}`,
     `Email: ${data.get("email") ?? ""}`,
+    `Phone: ${data.get("phone") ?? ""}`,
+    `Main goal: ${data.get("goal") ?? ""}`,
+    `Preferred time: ${data.get("preferred_time") ?? ""}`,
     "",
     String(data.get("message") ?? ""),
   ].join("\n");
@@ -96,6 +120,9 @@ export default function ContactForm() {
             token: recaptchaToken,
             name: data.get("name"),
             email: data.get("email"),
+            phone: data.get("phone"),
+            goal: data.get("goal"),
+            preferred_time: data.get("preferred_time"),
             message: data.get("message"),
           }),
         });
@@ -231,22 +258,46 @@ export default function ContactForm() {
           />
         </div>
 
-        <div>
-          <label
-            htmlFor="email"
-            className="mb-1.5 block text-sm font-semibold text-ink"
-          >
-            Email <span aria-hidden="true">*</span>
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            className={inputClasses}
-          />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-1.5 block text-sm font-semibold text-ink"
+            >
+              Email <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="you@example.com"
+              className={inputClasses}
+            />
+          </div>
+          <div>
+            <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-ink">
+              Phone <span className="font-normal text-ink-soft">(optional)</span>
+            </label>
+            <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="(306) 555-0123" className={inputClasses} />
+          </div>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          {OPTIONS.map((o) => (
+            <div key={o.id}>
+              <label htmlFor={o.id} className="mb-1.5 block text-sm font-semibold text-ink">
+                {o.label} <span className="font-normal text-ink-soft">(optional)</span>
+              </label>
+              <select id={o.id} name={o.name} defaultValue="" className={`${inputClasses} cursor-pointer`}>
+                <option value="">{o.choose}</option>
+                {o.options.map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </div>
+          ))}
         </div>
 
         <div>

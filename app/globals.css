@@ -145,34 +145,51 @@
   }
 }
 
-/* Horizontal card rail: swipes on phones, becomes a grid on desktop. */
-.rail {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-inline: 1rem;
-  margin-inline: -1rem;
-  padding-bottom: 1rem;
-  scrollbar-width: none;
+/* Light sweep across a booking button on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
 }
-.rail::-webkit-scrollbar {
-  display: none;
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
 }
-.rail > * {
-  scroll-snap-align: center;
-  flex: 0 0 min(78%, 18rem);
-}
-@media (min-width: 768px) {
-  .rail {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
-    padding-inline: 0;
-    margin-inline: 0;
+@media (hover: hover) and (pointer: fine) {
+  .shine:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s ease;
   }
-  .rail > * {
-    flex: initial;
+}
+
+/* Scroll-linked touches, in plain CSS. Browsers without support simply show the finished state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline {
+      view-timeline: --steps block;
+    }
+    .timeline-fill {
+      animation: fill-line linear both;
+      animation-timeline: --steps;
+      animation-range: entry 60% exit 20%;
+    }
+    .grow-in {
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes fill-line {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes grow-in {
+  from {
+    scale: 0.88;
   }
 }
 

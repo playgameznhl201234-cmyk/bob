@@ -16,15 +16,20 @@ export const metadata: Metadata = {
 const EXTRA = [
   {
     question: "Is the 30-minute session really free?",
-    answer: "Yes, and there's no pressure to sign up for anything afterwards.",
+    answer: "Yes. The 30-minute session is free, with no pressure to sign up for anything afterwards.",
   },
   {
     question: "How do I book my free session?",
-    answer: "Use any booking button on this site. Pick a day, pick a time, and add your name and contact details.",
+    answer:
+      "Use the Book a free 30-min session button on any page. You choose a time, shown in Saskatoon time, and the exact location details are sent to you after you book.",
   },
   {
     question: "Can a parent book for their teen?",
-    answer: "Yes. Choose “My teen” when you book, and add your own name as the parent or guardian.",
+    answer: "Yes. The booking form lets a parent book for their teen, and sessions for minors are arranged with a parent or guardian.",
+  },
+  {
+    question: "Will I leave with a plan?",
+    answer: "You leave with an outline of what your first four weeks could look like, whether or not you decide to train with Diana.",
   },
 ];
 

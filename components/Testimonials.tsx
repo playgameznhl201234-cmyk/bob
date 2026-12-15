@@ -24,7 +24,7 @@ const [jennifer, andrei, elena] = TESTIMONIALS;
 
 function Quote({ t, large }: { t: (typeof TESTIMONIALS)[number]; large?: boolean }) {
   return (
-    <blockquote className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
+    <blockquote className="lift flex h-full flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
       <span aria-hidden="true" className="h-7 font-heading text-6xl leading-none text-teal">
         &ldquo;
       </span>

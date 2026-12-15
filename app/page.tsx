@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import GoalCards from "@/components/GoalCards";
 import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
+import Results from "@/components/Results";
 import HowItWorks from "@/components/HowItWorks";
 import StudioGallery from "@/components/StudioGallery";
 import CtaBanner from "@/components/CtaBanner";
@@ -64,10 +65,11 @@ export default function Home() {
         </Section>
         <About />
         <Testimonials />
-        <StudioGallery />
+        <Results />
         <HowItWorks />
-        <CtaBanner />
+        <StudioGallery />
         <FAQ />
+        <CtaBanner />
         <Consultation />
       </main>
       <Footer />

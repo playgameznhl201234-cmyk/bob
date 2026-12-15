@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RotatingWord from "./RotatingWord";
 import Button, { Arrow } from "./ui/Button";
 import { bookHref, siteConfig } from "@/lib/config";
 
@@ -11,24 +12,9 @@ export default function Hero() {
         <div className="text-center lg:text-left">
           <p className="text-sm font-bold uppercase tracking-widest text-teal-ink">Personal training in Saskatoon</p>
           <h1 id="hero-heading" className="mt-4 font-heading text-display text-brand">
-            Build strength and move with{" "}
-            <span className="relative inline-block whitespace-nowrap text-teal-deep">
-              more confidence
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 200 12"
-                preserveAspectRatio="none"
-                className="absolute -bottom-1.5 left-0 h-2.5 w-full text-teal"
-              >
-                <path
-                  d="M2 8 C 40 2, 90 12, 130 6 S 185 4, 198 7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            <span className="sr-only">Build strength and move with more confidence</span>
+            <span aria-hidden="true">Build strength and move with </span>
+            <RotatingWord />
           </h1>
           <p className="mx-auto mt-6 max-w-md text-lead text-ink-soft lg:mx-0">
             Diana Kovalenko coaches adults and youth athletes one-on-one, in English or Ukrainian. Your first 30

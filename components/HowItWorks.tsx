@@ -24,22 +24,25 @@ export default function HowItWorks() {
   return (
     <Section id="how-it-works" labelledBy="how-heading" width="prose">
       <SectionHeading id="how-heading" title="How it works" />
-      <ol className="mt-10">
+      <ol className="timeline relative mt-12">
+        <span aria-hidden="true" className="absolute bottom-8 left-[1.375rem] top-10 w-0.5 -translate-x-1/2 bg-line-strong md:left-1/2" />
+        <span
+          aria-hidden="true"
+          className="timeline-fill absolute bottom-8 left-[1.375rem] top-10 w-0.5 origin-top -translate-x-1/2 bg-teal-deep md:left-1/2"
+        />
         {STEPS.map((step, i) => (
-          <li key={step.title} className="relative pb-8 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-20 md:pb-4 md:pl-0">
-            {i < STEPS.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-[1.375rem] top-11 w-0.5 -translate-x-1/2 bg-line-strong md:left-1/2"
-              />
-            )}
+          <li key={step.title} className="relative pb-6 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-20 md:pl-0">
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-full border-4 border-cream bg-brand font-heading text-lg text-white md:left-1/2 md:-translate-x-1/2"
+              className="absolute left-0 top-5 flex h-11 w-11 items-center justify-center rounded-full border-4 border-cream bg-brand font-heading text-lg text-white md:left-1/2 md:-translate-x-1/2"
             >
               {i + 1}
             </span>
-            <div className={`pt-1.5 ${i % 2 === 0 ? "md:col-start-1 md:text-right" : "md:col-start-2"}`}>
+            <div
+              className={`lift rounded-2xl border border-line bg-white p-6 shadow-card ${
+                i % 2 === 0 ? "md:col-start-1 md:text-right" : "md:col-start-2"
+              }`}
+            >
               <h3 className="font-heading text-xl text-brand">{step.title}</h3>
               <p className="mt-1.5 leading-relaxed text-ink-soft">{step.body}</p>
             </div>

@@ -17,7 +17,7 @@ const base = cn(
 );
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-card hover:bg-brand-deep hover:shadow-lift",
+  primary: "shine bg-brand text-white shadow-card hover:bg-brand-deep hover:shadow-lift",
   outline: "border border-brand/30 text-brand hover:border-brand hover:bg-white",
   // For use on the brand-blue band, where the default focus ring would vanish.
   onBrand:
