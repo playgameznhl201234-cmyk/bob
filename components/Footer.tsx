@@ -7,7 +7,6 @@ import CookieSettingsLink from "./CookieSettingsLink";
 const NAV_LINKS = [
   { href: "/#home", label: "Home" },
   { href: "/#services", label: "Services" },
-  { href: "/#results", label: "Results" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
   { href: "/privacy", label: "Privacy policy" },

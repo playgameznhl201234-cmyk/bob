@@ -36,15 +36,6 @@ export const siteConfig = {
     poster: "/images/diana.jpg",
     captions: "/videos/intro-captions.vtt",
   },
-  /**
-   * Stand-in shown in the hero's video frame until the intro above is filmed:
-   * a real, self-hosted coaching clip (the lightest of the three, ~5 MB).
-   */
-  heroClip: {
-    src: "/videos/ankle-to-lacrosse.mp4",
-    poster: "/videos/ankle-to-lacrosse.jpg",
-    label: "Real coaching: a young athlete's ankle recovery and return to lacrosse",
-  },
   /** Photo for the "your first visit" walkthrough. Swap in a real gym photo when supplied. */
   firstVisitPhoto: "/images/diana.jpg",
   location: "Saskatoon, SK, Canada",

@@ -1,12 +1,10 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Stories from "@/components/Stories";
 import FirstVisit from "@/components/FirstVisit";
 import Testimonials from "@/components/Testimonials";
 import Problem from "@/components/Problem";
 import HowItWorks from "@/components/HowItWorks";
 import Services from "@/components/Services";
-import Results from "@/components/Results";
 import CtaBanner from "@/components/CtaBanner";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
@@ -69,13 +67,11 @@ export default async function Home() {
       <Header />
       <main id="main">
         <Hero googleRating={googleRating} />
-        <Stories />
         <Testimonials />
         <Problem />
         <FirstVisit />
         <HowItWorks />
         <Services />
-        <Results />
         <About />
         <CtaBanner />
         <FAQ />

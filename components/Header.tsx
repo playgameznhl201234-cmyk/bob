@@ -9,7 +9,6 @@ import { bookHref } from "@/lib/config";
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#services", label: "Services" },
-  { href: "#results", label: "Results" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
