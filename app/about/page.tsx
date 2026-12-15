@@ -9,9 +9,9 @@ import { bookHref } from "@/lib/config";
 import { NOT_MEDICAL } from "@/lib/goals";
 
 export const metadata: Metadata = {
-  title: "Meet Diana Kovalenko | Personal Trainer in Saskatoon",
+  title: "Meet Diana Kovalenko | PainFreeDiana",
   description:
-    "Meet Diana Kovalenko, a Saskatoon personal trainer who coaches adults and youth athletes one-on-one. Book a free 30-minute session.",
+    "Meet Diana Kovalenko, a personal trainer who coaches adults and youth athletes one-on-one. Book a free 30-minute session.",
 };
 
 // DRAFT: wording is the About text already on the home page, reused as is.
@@ -27,7 +27,7 @@ export default function AboutPage() {
           </h1>
           <div className="mt-5 space-y-4 text-lead text-ink-soft">
             <p>
-              I&rsquo;m a Saskatoon-based personal trainer who works with people one at a time: young athletes training for their sport, desk workers with stiff backs, new moms, and adults over 55 who refuse to slow down. I coach in English and Ukrainian.
+              I&rsquo;m a personal trainer who works with people one at a time: young athletes training for their sport, desk workers with stiff backs, new moms, and adults over 55 who refuse to slow down. I coach in English and Ukrainian.
             </p>
             <p>
               A lot of my work is with teens and youth athletes, building strength and movement quality for their sport. Parents tell me the confidence their kids gain
@@ -39,7 +39,7 @@ export default function AboutPage() {
               of the most powerful ways to feel better, grow stronger, and trust your body again.
             </p>
           </div>
-          <Button href={bookHref("visit")} variant="accent" size="lg" className="mt-8 w-full sm:w-auto">
+          <Button href={bookHref("visit")} size="lg" className="mt-8 w-full sm:w-auto">
             Book a free 30-min session
           </Button>
         </div>

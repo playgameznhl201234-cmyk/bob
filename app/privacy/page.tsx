@@ -19,8 +19,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy policy" updated="December 15, 2026">
       <p>
         This policy explains what personal information{" "}
-        <strong>{siteConfig.businessName}</strong> ({siteConfig.trainerName},{" "}
-        {siteConfig.location}) collects through this website, how it is used,
+        <strong>{siteConfig.businessName}</strong> ({siteConfig.trainerName}) collects through this website, how it is used,
         and the choices you have. We keep it simple because what we collect is
         simple.
       </p>

@@ -1,27 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Arrow } from "./ui/Button";
 import { GOALS } from "@/lib/goals";
 
 /** Photo cards linking to each "What we help with" page. `heading` keeps the outline right on each page. */
 export default function GoalCards({ heading: Heading }: { heading: "h2" | "h3" }) {
   return (
-    <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
+    <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-7">
       {GOALS.map((g) => (
         <li key={g.slug}>
-          <Link
-            href={`/help/${g.slug}`}
-            className="lift group flex h-full overflow-hidden rounded-2xl border border-line bg-white shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:flex-col"
-          >
-            <span className="relative block w-[34%] shrink-0 bg-cream-deep md:aspect-[4/3] md:w-full">
-              <Image src={g.image} alt="" fill sizes="(min-width: 768px) 360px, 34vw" className="object-cover" />
+          <Link href={`/help/${g.slug}`} className="group block rounded-2xl">
+            <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-cream-deep md:aspect-[4/3]">
+              <Image
+                src={g.image}
+                alt=""
+                fill
+                sizes="(min-width: 1152px) 350px, (min-width: 768px) 33vw, 100vw"
+                className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+              />
             </span>
-            <span className="flex flex-1 flex-col p-5 md:p-6">
-              <Heading className="font-heading text-xl text-brand">{g.name}</Heading>
-              <span className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{g.short}</span>
-              <span className="mt-3 font-semibold text-brand group-hover:underline">
-                Read more<span className="sr-only"> about {g.name.toLowerCase()}</span>
-              </span>
-            </span>
+            <Heading className="mt-4 flex items-center justify-between gap-3 font-heading text-2xl text-brand">
+              {g.name} <Arrow />
+            </Heading>
+            <span className="mt-1.5 block leading-relaxed text-ink-soft">{g.short}</span>
           </Link>
         </li>
       ))}

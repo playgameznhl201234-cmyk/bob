@@ -1,66 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import Button from "./ui/Button";
 import { bookHref } from "@/lib/config";
 
 /**
- * Mobile-only "Book a free 30-min session" bar pinned to the bottom of the
- * screen. Appears after scrolling past the hero, and hides while the contact
- * section is on screen so it never covers the form.
+ * Phone and tablet booking button at the bottom of the screen. It appears once the hero's own
+ * button has scrolled away, and steps aside for the booking band, contact form and footer.
  */
 export default function StickyBookBar() {
-  const [pastHero, setPastHero] = useState(false);
-  const [endVisible, setEndVisible] = useState(false);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > 600);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    // Hide while the contact form or footer is on screen so the bar never
-    // covers the form or the legal text.
-    const targets = ["#contact", "#site-footer"]
-      .map((sel) => document.querySelector(sel))
-      .filter((el): el is Element => el !== null);
     const visible = new Set<Element>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else visible.delete(entry.target);
-        }
-        setEndVisible(visible.size > 0);
-      },
-      { rootMargin: "0px 0px -15% 0px" },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setShow(visible.size === 0);
+    });
+    document.querySelectorAll("#hero-book, #book-band, #contact, #site-footer").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
-  const show = pastHero && !endVisible;
-
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          key="book-bar"
-          initial={{ y: 96 }}
-          animate={{ y: 0 }}
-          exit={{ y: 96 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-3 pt-3 backdrop-blur-md lg:hidden"
-          style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-        >
-          <Button href={bookHref("sticky")} variant="accent" className="w-full shadow-float">
-            Book a free 30-min session
-          </Button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <aside
+      aria-label="Book a session"
+      inert={!show}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream px-4 pt-3 transition-[translate,visibility] duration-250 ease-out lg:hidden ${
+        show ? "visible translate-y-0" : "invisible translate-y-full"
+      }`}
+      style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+    >
+      <Button href={bookHref("sticky")} className="w-full">
+        Book a free 30-min session
+      </Button>
+    </aside>
   );
 }

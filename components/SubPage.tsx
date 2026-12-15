@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import CtaBanner from "./CtaBanner";
-import ScrollProgress from "./ScrollProgress";
 
 /** Shared frame for the inner pages: same header, closing booking band and footer as the home page. */
 export default function SubPage({ children }: { children: ReactNode }) {
@@ -14,8 +13,7 @@ export default function SubPage({ children }: { children: ReactNode }) {
       >
         Skip to main content
       </a>
-      <ScrollProgress />
-      <Header home={false} />
+      <Header />
       <main id="main">{children}</main>
       <CtaBanner />
       <Footer />

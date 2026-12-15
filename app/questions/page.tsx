@@ -6,9 +6,9 @@ import QuestionSearch from "@/components/QuestionSearch";
 import { FAQS } from "@/lib/faqs";
 
 export const metadata: Metadata = {
-  title: "Questions | PainFreeDiana, Saskatoon personal training",
+  title: "Questions | PainFreeDiana",
   description:
-    "Answers to common questions about one-on-one personal training with Diana Kovalenko in Saskatoon and the free 30-minute session.",
+    "Answers to common questions about one-on-one personal training with Diana Kovalenko and the free 30-minute session.",
 };
 
 // DRAFT: the extra answers below are written only from facts already on the site.
@@ -16,20 +16,15 @@ export const metadata: Metadata = {
 const EXTRA = [
   {
     question: "Is the 30-minute session really free?",
-    answer: "Yes. The 30-minute session is free, with no pressure to sign up for anything afterwards.",
+    answer: "Yes, and there's no pressure to sign up for anything afterwards.",
   },
   {
     question: "How do I book my free session?",
-    answer:
-      "Use the Book a free 30-min session button on any page. You choose a time, shown in Saskatoon time, and the exact location details are sent to you after you book.",
+    answer: "Use any booking button on this site. Pick a day, pick a time, and add your name and contact details.",
   },
   {
     question: "Can a parent book for their teen?",
-    answer: "Yes. The booking form lets a parent book for their teen, and sessions for minors are arranged with a parent or guardian.",
-  },
-  {
-    question: "Will I leave with a plan?",
-    answer: "You leave with an outline of what your first four weeks could look like, whether or not you decide to train with Diana.",
+    answer: "Yes. Choose “My teen” when you book, and add your own name as the parent or guardian.",
   },
 ];
 
@@ -41,8 +36,8 @@ export default function QuestionsPage() {
           id="questions-heading"
           as="h1"
           eyebrow="Questions"
-          title="Everything people ask before they start"
-          intro="Type a word to find your answer. Can't find it? Send Diana a message from the contact section."
+          title="What people ask before they start"
+          intro="Search for a word, or open any question below."
         />
         <div className="mt-10">
           <QuestionSearch items={[...FAQS, ...EXTRA]} />

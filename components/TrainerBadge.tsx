@@ -15,7 +15,7 @@ export default function TrainerBadge() {
         <div className="mx-auto -mt-0 h-3 w-16 rounded-b-full bg-cream-deeper" aria-hidden="true" />
         <Image
           src="/images/diana-portrait.jpg"
-          alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
+          alt="Diana Kovalenko, personal trainer, in her studio"
           width={816}
           height={952}
           priority
@@ -23,7 +23,7 @@ export default function TrainerBadge() {
         />
         <figcaption className="p-6 text-center">
           <p className="font-heading text-2xl text-brand">Diana Kovalenko</p>
-          <p className="mt-1 text-sm font-bold uppercase tracking-widest text-teal-ink">Personal trainer · Saskatoon</p>
+          <p className="mt-1 text-sm font-bold uppercase tracking-widest text-teal-ink">Personal trainer</p>
           <ul className="mt-4 flex flex-wrap justify-center gap-2">
             {FACTS.map((f) => (
               <li key={f} className="rounded-full bg-cream-deep px-3 py-1 text-sm font-semibold text-ink">

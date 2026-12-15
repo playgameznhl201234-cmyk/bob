@@ -1,4 +1,6 @@
-/* Real client testimonials. To add more, copy an entry and keep the format
+import Section from "./ui/Section";
+
+/* Real client testimonials, word for word: do not edit the quotes. To add more, copy an entry and keep the format
    (quote + first name and last initial). */
 const TESTIMONIALS = [
   {
@@ -18,25 +20,35 @@ const TESTIMONIALS = [
   },
 ];
 
+const [jennifer, andrei, elena] = TESTIMONIALS;
+
+function Quote({ t, large }: { t: (typeof TESTIMONIALS)[number]; large?: boolean }) {
+  return (
+    <blockquote className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <span aria-hidden="true" className="h-7 font-heading text-6xl leading-none text-teal">
+        &ldquo;
+      </span>
+      <p className={`mt-3 flex-1 text-ink ${large ? "text-lg leading-relaxed lg:text-[1.4rem] lg:leading-[1.65]" : "leading-relaxed"}`}>
+        {t.quote}
+      </p>
+      <footer className="mt-5 font-bold text-teal-ink">{t.name}</footer>
+    </blockquote>
+  );
+}
+
 export default function Testimonials() {
   return (
-    <section aria-labelledby="testimonials-heading" className="pb-16 sm:pb-20">
-      <h2
-        id="testimonials-heading"
-        className="mb-8 text-center text-sm font-bold uppercase tracking-widest text-teal-ink"
-      >
+    <Section id="reviews" labelledBy="testimonials-heading">
+      <h2 id="testimonials-heading" className="text-center font-heading text-h2 text-brand">
         What clients say
       </h2>
-      <ul className="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 md:grid-cols-3">
-        {TESTIMONIALS.map((t) => (
-          <li key={t.name}>
-            <blockquote className="flex h-full flex-col justify-between gap-5 rounded-2xl border border-line bg-white p-6 shadow-card">
-              <p className="leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</p>
-              <footer className="font-bold text-teal-ink">{t.name}</footer>
-            </blockquote>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-rows-[1fr_auto]">
+          <Quote t={jennifer} />
+          <Quote t={andrei} />
+        </div>
+        <Quote t={elena} large />
+      </div>
+    </Section>
   );
 }

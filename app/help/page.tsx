@@ -6,9 +6,9 @@ import GoalCards from "@/components/GoalCards";
 import { NOT_MEDICAL } from "@/lib/goals";
 
 export const metadata: Metadata = {
-  title: "What we help with | PainFreeDiana, Saskatoon",
+  title: "What we help with | PainFreeDiana",
   description:
-    "Strength, returning to training and easing stiffness: how Diana Kovalenko coaches one-on-one in Saskatoon, starting with a free session.",
+    "Strength, returning to training and easing stiffness: how Diana Kovalenko coaches one-on-one, starting with a free session.",
 };
 
 export default function HelpIndex() {

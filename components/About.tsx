@@ -1,102 +1,60 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import Section from "./ui/Section";
-import SectionHeading from "./ui/SectionHeading";
-import BrandName from "./BrandName";
+import { Arrow } from "./ui/Button";
 
-const DIFFERENTIATORS = [
-  {
-    title: "Understanding you first",
-    body: "We start by understanding how you move and what your body needs, so everything after fits you.",
-  },
-  {
-    title: "Grounded in what works",
-    body: "No quick fixes or fleeting trends — just caring, thoughtful coaching grounded in solid principles of movement and strength.",
-  },
-  {
-    title: "Working with your body",
-    body: "We work with your body, not against it. You'll keep making steady, sustainable progress while feeling supported the whole way.",
-  },
+const FACTS = [
+  ["Works on", "Strength, mobility, returning to training"],
+  ["Coaches", "Adults and youth athletes, one at a time"],
+  ["Speaks", "English and Ukrainian"],
 ];
 
 export default function About() {
   return (
     <Section
       id="about"
+      tone="warm"
       labelledBy="about-heading"
-      innerClassName="grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16"
+      innerClassName="grid items-center gap-8 md:grid-cols-[5fr_6fr] md:gap-12 lg:gap-16"
     >
+      <Image
+        src="/images/diana-portrait.jpg"
+        alt="Diana Kovalenko, personal trainer, in her studio"
+        width={816}
+        height={952}
+        sizes="(min-width: 1152px) 470px, (min-width: 768px) 45vw, 100vw"
+        className="aspect-[5/5.4] w-full rounded-3xl object-cover shadow-card"
+      />
       <Reveal>
-        <Image
-          src="/images/diana-portrait.jpg"
-          alt="Diana Kovalenko, personal trainer, in her Saskatoon studio"
-          width={816}
-          height={952}
-          className="mx-auto aspect-[6/7] w-full max-w-sm rounded-2xl border border-line object-cover shadow-card"
-        />
-      </Reveal>
-
-      <div>
-        <SectionHeading
-          id="about-heading"
-          eyebrow="Meet the trainer"
-          title="Hi, I’m Diana Kovalenko"
-          align="left"
+        <h2 id="about-heading" className="font-heading text-h2 text-brand">
+          Hi, I’m Diana
+        </h2>
+        <div className="mt-4 space-y-4 text-lead text-ink-soft">
+          <p>
+            I work with people one at a time: young athletes training for their sport, desk workers with stiff
+            backs, new moms, and adults over 55 who refuse to slow down.
+          </p>
+          <p>
+            I kept meeting people who’d been told to simply “rest” or “stop”. So I ask what you’d like to be able to
+            do, I watch how you move, and we build from there.
+          </p>
+        </div>
+        <dl className="mt-6 border-t border-line-strong">
+          {FACTS.map(([term, value]) => (
+            <div key={term} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line-strong py-3">
+              <dt className="text-ink-soft">{term}</dt>
+              <dd className="font-semibold text-ink">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          href="/about"
+          className="group mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-deep"
         >
-          {/* PLACEHOLDER: bio below is drafted copy — have Diana review
-              and personalize it (years of experience, backstory, etc.) */}
-          <div className="mt-5 space-y-4 text-lead text-ink-soft">
-            <p>
-              I’m a Saskatoon-based personal trainer who works with people one at a time: young athletes training for their sport, desk workers with stiff backs, new moms, and adults over 55 who refuse to slow down. I coach in English and Ukrainian.
-            </p>
-            <p>
-              A lot of my work is with teens and youth athletes, building strength and movement quality for their sport. Parents tell me
-              the confidence their kids gain matters as much as the
-              physical progress.
-            </p>
-            <p>
-              I built <BrandName /> because I kept meeting people who’d
-              been told to simply “rest” or “stop” — and who deserved so
-              much more. I believe the right movement, guided with care, is
-              one of the most powerful ways to feel better, grow stronger,
-              and trust your body again. That’s what we do here.
-            </p>
-          </div>
-        </SectionHeading>
-
-        <Reveal delay={100}>
-          <h3 className="mt-8 font-heading text-xl text-brand">
-            What makes my approach different
-          </h3>
-          <ul className="mt-4 space-y-4">
-            {DIFFERENTIATORS.map((d) => (
-              <li key={d.title} className="flex gap-3">
-                <span
-                  className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand"
-                  aria-hidden="true"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </span>
-                <p className="leading-relaxed text-ink-soft">
-                  <span className="font-semibold text-ink">{d.title}.</span>{" "}
-                  {d.body}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
+          More about Diana <Arrow />
+        </Link>
+      </Reveal>
     </Section>
   );
 }

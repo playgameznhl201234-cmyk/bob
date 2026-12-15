@@ -25,22 +25,14 @@ export const siteConfig = {
   // Go-live switch: set NEXT_PUBLIC_BOOKING_URL (the dashboard's /book page) at build time.
   // Left unset, every booking button falls back to the contact form.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
-  /**
-   * Intro video for the hero. While `src` is empty the hero shows a studio photo, with no play button. After filming, drop
-   * the file in public/videos/, set `src` (and a `poster` frame), and re-time
-   * public/videos/intro-captions.vtt to the real audio.
-   */
-  introVideo: {
-    src: "",
-    poster: "/images/diana-portrait.jpg",
-    captions: "/videos/intro-captions.vtt",
+  heroPhoto: {
+    src: "/images/hero-studio.webp",
+    alt: "Diana’s training studio: a squat rack with rings and a bench, under the Pain Free Diana sign",
   },
-  /** Real studio photos for the "your first visit" walkthrough (no address or location data). */
-  firstVisitPhotos: [
-    { src: "/images/studio-cardio.webp", alt: "The studio: dumbbell rack, air bike, treadmills and rubber floor" },
-    { src: "/images/studio-rack.webp", alt: "The studio: squat rack with rings and cables, bench, sled and turf lane under the PainFreeDiana sign" },
+  studioPhotos: [
+    { src: "/images/studio-cardio.webp", caption: "Dumbbells, an air bike and treadmills" },
+    { src: "/images/studio-floor.webp", caption: "Open floor for moving, stretching and learning" },
   ],
-  location: "Saskatoon, SK, Canada",
   /** Google reCAPTCHA is the only optional service; without its key there is nothing to ask consent for. */
   recaptcha: Boolean(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY),
   instagram: "https://www.instagram.com/painfreediana/",

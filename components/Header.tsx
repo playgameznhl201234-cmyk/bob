@@ -1,80 +1,87 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Button from "./ui/Button";
 import { bookHref } from "@/lib/config";
 
 const NAV_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#services", label: "Services" },
+  { href: "/#home", label: "Home" },
   { href: "/help", label: "What we help with" },
   { href: "/about", label: "Meet Diana" },
   { href: "/questions", label: "Questions" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-/** `home` is false on inner pages, so the section links point back to the home page. */
-export default function Header({ home = true }: { home?: boolean }) {
-  const to = (href: string) => (!home && href.startsWith("#") ? `/${href}` : href);
+export default function Header() {
+  const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [atContact, setAtContact] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = NAV_LINKS.filter((l) => l.href.startsWith("#")).map((link) =>
-      document.getElementById(link.href.slice(1)),
-    ).filter((el): el is HTMLElement => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
+    const contact = document.getElementById("contact");
+    if (!contact) return;
+    const observer = new IntersectionObserver((e) => setAtContact(e[0].isIntersecting), {
+      rootMargin: "-40% 0px -55% 0px",
+    });
+    observer.observe(contact);
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a
-          href={to("#home")}
-          aria-label="PainFreeDiana — back to top"
-          className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-          onClick={() => setOpen(false)}
-        >
-          <Logo />
-        </a>
+  // While the phone menu is open: the page behind stays put, and Escape closes it.
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("menu-open");
+    };
+  }, [open]);
 
-        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
-          {NAV_LINKS.map((link) => {
-            const isActive = active === link.href.slice(1);
-            return (
-              <a
-                key={link.href}
-                href={to(link.href)}
-                aria-current={isActive ? "true" : undefined}
-                className={`rounded px-1 py-2 text-sm font-semibold transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
-                  isActive
-                    ? "text-brand underline decoration-teal-deep decoration-2 underline-offset-8"
-                    : "text-ink"
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-          <Button href={bookHref("nav")} size="sm" variant="accent">
-            Book a free 30-min session
+  const isCurrent = (href: string) => {
+    if (href === "/#contact") return path === "/" && atContact;
+    if (href === "/#home") return path === "/" && !atContact;
+    return path === href || path.startsWith(`${href}/`);
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-cream">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+        <Link href="/#home" aria-label="PainFreeDiana, home" className="rounded" onClick={() => setOpen(false)}>
+          <Logo />
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+              className={`flex min-h-11 items-center text-[15px] font-semibold underline decoration-2 underline-offset-8 transition-colors duration-200 hover:text-brand ${
+                isCurrent(link.href) ? "text-brand decoration-teal-deep" : "text-ink decoration-transparent"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Button href={bookHref("nav")} size="sm">
+            Book a free session
           </Button>
         </nav>
 
         <button
+          ref={toggle}
           type="button"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-brand lg:hidden"
+          className="-mr-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors hover:bg-cream-deep lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -88,69 +95,41 @@ export default function Header({ home = true }: { home?: boolean }) {
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
-            strokeLinejoin="round"
             aria-hidden="true"
           >
-            {open ? (
-              <>
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </>
-            ) : (
-              <>
-                <path d="M4 6h16" />
-                <path d="M4 12h16" />
-                <path d="M4 18h16" />
-              </>
-            )}
+            <path d={open ? "M18 6 6 18M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
           </svg>
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            key="mobile-nav"
-            id="mobile-nav"
-            aria-label="Main"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full overflow-hidden border-b border-t border-line bg-cream shadow-float lg:hidden"
-          >
-            <div className="px-4 pb-6 pt-2">
-              <ul>
-                {NAV_LINKS.map((link) => {
-                  const isActive = active === link.href.slice(1);
-                  return (
-                    <li key={link.href}>
-                      <a
-                        href={to(link.href)}
-                        aria-current={isActive ? "true" : undefined}
-                        className={`block rounded-lg px-3 py-3 text-base font-semibold transition-colors hover:bg-cream-deep hover:text-brand ${
-                          isActive ? "text-brand" : "text-ink"
-                        }`}
-                        onClick={() => setOpen(false)}
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Button
-                href={bookHref("nav")}
-                variant="accent"
-                className="mt-3 w-full"
-                onClick={() => setOpen(false)}
-              >
-                Book a free 30-min session
-              </Button>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      <nav
+        id="mobile-nav"
+        aria-label="Phone menu"
+        inert={!open}
+        className={`absolute inset-x-0 top-full grid overflow-hidden bg-cream transition-[grid-template-rows,visibility] duration-250 ease-out lg:hidden ${
+          open ? "visible grid-rows-[1fr] border-b border-line shadow-float" : "invisible grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0 px-4">
+          <ul className="pt-2">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href} className="border-b border-line">
+                <Link
+                  href={link.href}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  className={`flex min-h-14 items-center text-lg font-semibold ${isCurrent(link.href) ? "text-brand" : "text-ink"}`}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Button href={bookHref("nav")} size="lg" className="my-5 w-full" onClick={() => setOpen(false)}>
+            Book a free 30-min session
+          </Button>
+        </div>
+      </nav>
     </header>
   );
 }

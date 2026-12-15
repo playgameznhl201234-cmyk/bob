@@ -14,7 +14,7 @@ export const alt =
 const WORDMARK = "PAIN FREE";
 const SCRIPT = "Diana";
 const TAGLINE = "Build strength and move with more confidence";
-const SUBLINE = "One-on-one personal training · Saskatoon";
+const SUBLINE = "One-on-one personal training";
 
 /** Fetch a subsetted TTF from Google Fonts (satori can't use woff2). */
 async function loadGoogleFont(family: string, weight: number, text: string) {

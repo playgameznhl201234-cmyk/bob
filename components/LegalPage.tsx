@@ -41,7 +41,7 @@ export default function LegalPage({
       <footer className="border-t border-line bg-cream">
         <div className="mx-auto max-w-3xl px-4 py-8 text-center text-sm text-ink-soft sm:px-6">
           © {new Date().getFullYear()} {siteConfig.businessName} ·{" "}
-          {siteConfig.trainerName} · {siteConfig.location} · All rights
+          {siteConfig.trainerName} · All rights
           reserved. · <Link href="/privacy" className="underline">Privacy policy</Link> ·{" "}
           <Link href="/terms" className="underline">Terms &amp; conditions</Link>
           {siteConfig.recaptcha && <> · <CookieSettingsLink className="cursor-pointer underline" /></>}

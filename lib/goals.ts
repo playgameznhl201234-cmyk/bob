@@ -1,6 +1,6 @@
 /**
  * "What we help with" pages. Written only from what the site already says
- * (one-on-one coaching in Saskatoon, the free 30-minute session, working with
+ * (one-on-one coaching, the free 30-minute session, working with
  * your body not through pain, trainer not a medical professional). No prices,
  * results, credentials or medical claims. DRAFT: Diana to approve the wording.
  */
@@ -22,12 +22,12 @@ export const GOALS: Goal[] = [
   {
     slug: "getting-stronger",
     name: "Getting stronger",
-    title: "Strength training in Saskatoon",
+    title: "Strength training, one-on-one",
     description:
-      "One-on-one strength coaching in Saskatoon with Diana Kovalenko. Start with a free 30-minute session and a plan built around you.",
+      "One-on-one strength coaching with Diana Kovalenko. Start with a free 30-minute session and a plan built around you.",
     lead: "You want to feel stronger in the gym, at home and in everyday life, and you want a plan that fits where you are today.",
     short: "A clear plan for the gym, home and everyday life.",
-    image: "/images/goal-strength.webp",
+    image: "/images/goal-strong.webp",
     forYou: [
       "You are new to lifting and not sure where to start.",
       "You have trained before and want a clear plan again.",
@@ -44,7 +44,7 @@ export const GOALS: Goal[] = [
     name: "Returning to training",
     title: "Returning to training after time off or injury",
     description:
-      "Coaching in Saskatoon for getting back to training after time off or an injury, alongside the guidance of your doctor or physiotherapist.",
+      "Coaching for getting back to training after time off or an injury, alongside the guidance of your doctor or physiotherapist.",
     lead: "You have been away from training, or you are coming back after an injury, and you want to rebuild strength and trust in your body.",
     short: "Rebuild after time off or an injury, step by step.",
     image: "/images/goal-return.webp",
@@ -62,9 +62,9 @@ export const GOALS: Goal[] = [
   {
     slug: "stiff-or-achy-body",
     name: "Stiff or achy body",
-    title: "Mobility and gentle strength coaching in Saskatoon",
+    title: "Mobility and gentle strength coaching",
     description:
-      "Gentle one-on-one mobility and strength coaching in Saskatoon for people who feel stiff and want to move more freely.",
+      "Gentle one-on-one mobility and strength coaching for people who feel stiff and want to move more freely.",
     lead: "Everyday movement feels tight or tiring, and you would like to move more freely and feel steadier.",
     short: "Move more freely with gentle strength and mobility.",
     image: "/images/goal-mobility.webp",

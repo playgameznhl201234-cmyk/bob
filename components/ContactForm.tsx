@@ -1,11 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/config";
 import Button from "./ui/Button";
-import SlideToVerify from "./SlideToVerify";
 import Recaptcha from "./Recaptcha";
 import { openConsentSettings, useConsent } from "@/lib/consent";
+
+// The drag gesture needs the animation library, so it loads only as the form comes near.
+const slidePlaceholder = <div className="h-14 rounded-full border border-line-strong bg-cream-deep" />;
+const SlideToVerify = dynamic(() => import("./SlideToVerify"), {
+  ssr: false,
+  loading: () => slidePlaceholder,
+});
 
 // When a reCAPTCHA site key is configured, the form uses the real Google
 // reCAPTCHA (verified server-side at /api/contact). Otherwise it falls back
@@ -15,7 +22,7 @@ const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
 type Status = "idle" | "sending" | "success" | "mailto";
 
 const inputClasses =
-  "w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 focus:border-brand focus:outline-2 focus:outline-offset-1 focus:outline-brand/40";
+  "w-full rounded-lg border border-ink/40 bg-white px-4 py-3 text-base text-ink transition-colors duration-150 hover:border-ink/60 [&:user-invalid]:border-red-700 placeholder:text-ink-soft/60 focus:border-brand focus:outline-2 focus:outline-offset-1 focus:outline-brand/40";
 
 /** Compose a mailto: link to Diana's inbox from the submitted fields. */
 function buildMailtoUrl(data: FormData) {
@@ -41,8 +48,12 @@ export default function ContactForm() {
   // When the form was rendered — used to reject instant (bot) submissions.
   // Set in an effect so nothing impure runs during render.
   const mountedAt = useRef(0);
+  const [near, setNear] = useState(false);
   useEffect(() => {
     mountedAt.current = Date.now();
+    const observer = new IntersectionObserver((e) => e[0].isIntersecting && setNear(true), { rootMargin: "800px" });
+    observer.observe(document.getElementById("contact")!);
+    return () => observer.disconnect();
   }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -255,7 +266,7 @@ export default function ContactForm() {
           <Recaptcha siteKey={RECAPTCHA_SITE_KEY} onToken={setRecaptchaToken} />
         ) : (
           <>
-            <SlideToVerify onVerifiedChange={setVerified} />
+            {near ? <SlideToVerify onVerifiedChange={setVerified} /> : slidePlaceholder}
             {RECAPTCHA_SITE_KEY !== "" && (
               <p className="text-sm text-ink-soft">
                 Prefer Google&rsquo;s spam check?{" "}

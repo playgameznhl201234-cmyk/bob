@@ -1,39 +1,38 @@
 /**
- * The FAQ content, kept out of the component so the page can also emit it
- * as FAQPage structured data without the two copies drifting apart.
+ * The FAQ content, kept out of the components so the pages can also emit it as FAQPage
+ * structured data without the two copies drifting apart.
+ * No prices, places or medical promises here, by the owner's choice.
  */
-/* PLACEHOLDER: drafted answers — have Diana review the wording, and add the
-   gym / training location to the last answer once confirmed. */
 export const FAQS = [
   {
     question: "Do I need to be fit before I start?",
     answer:
-      "Not at all — you're welcome exactly as you are today. Your first session meets you right where you're starting, and we build from there at a pace that feels good for you.",
+      "No. You start from where you are today, and we build from there at a pace that feels good to you.",
   },
   {
-    question: "I'm in pain right now. Can I still train?",
+    question: "I'm a complete beginner. Is that okay?",
     answer:
-      "In most cases, yes — gently working with your body, not through pain, is exactly what I specialize in. To be clear, I'm a personal trainer, not a medical professional: I don't diagnose injuries, provide treatment or therapy, or replace the care of your doctor or physiotherapist. If you have a diagnosed condition or you're currently under someone's care, please check with them first — I'm always glad to train alongside their guidance.",
+      "Yes. If you've never touched a weight, I'll show you how everything works from the beginning. You won't be expected to know any of it.",
   },
   {
     question: "What happens in the free 30-minute session?",
     answer:
-      "Thirty minutes, in person in Saskatoon: we talk about your goals, look at how you move, and you leave with an outline of what your first four weeks would look like — whether or not we end up working together.",
+      "We meet in person and talk about what you'd like to be able to do. I look at how you move, and you leave with an outline of what your first four weeks could look like. You can decide later whether to train with me.",
   },
   {
-    question: "How much does coaching cost?",
+    question: "I'm in pain right now. Can I still train?",
     answer:
-      "It depends on how often we train, so I explain exact numbers at your first session — no pressure, no upselling.",
+      "Often, yes, as long as we work with your body and never through pain. I'm a personal trainer, not a medical professional, so I don't diagnose or treat injuries. If you have a diagnosed condition or you're under someone's care, check with them first. I'm glad to train alongside their guidance.",
+  },
+  {
+    question: "I've been away from training for a long time. Where do I begin?",
+    answer:
+      "With what you can do comfortably now. We start lighter than you remember, get the movements right, and add a little at a time.",
   },
   {
     question: "Do you train teens and youth athletes?",
     answer:
-      "Yes — a lot of my work is with young athletes recovering from a sports injury or building the strength and movement quality for their sport. Sessions for minors are arranged with a parent or guardian.",
-  },
-  {
-    question: "Where do sessions happen?",
-    answer:
-      "In person, in Saskatoon. Once you reach out, we'll text you the exact time and location details for your session.",
+      "Yes. A lot of my work is with young athletes building strength and movement quality for their sport. A parent or guardian books for anyone under 18.",
   },
   {
     question: "What languages do you coach in?",

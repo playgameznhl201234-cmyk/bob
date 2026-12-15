@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import Faqs from "./Faqs";
 
 type QA = { question: string; answer: string };
 
@@ -33,21 +34,9 @@ export default function QuestionSearch({ items }: { items: QA[] }) {
         className="w-full rounded-full border border-line-strong bg-white px-5 py-3.5 text-base text-ink shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       />
       <p className="mt-3 text-sm text-ink-soft" role="status" aria-live="polite">
-        {shown.length === 0 ? "No match. Try a different word, or send Diana a message." : `${shown.length} of ${items.length} questions`}
+        {shown.length === 0 ? "Nothing matches that word. Try another, or send Diana a message." : `${shown.length} of ${items.length} questions`}
       </p>
-      <ul className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white shadow-card">
-        {shown.map((x) => (
-          <li key={x.question}>
-            <details className="group px-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-semibold text-ink hover:text-brand sm:text-lg [&::-webkit-details-marker]:hidden">
-                {x.question}
-                <span aria-hidden="true" className="text-brand transition-transform group-open:rotate-180">⌄</span>
-              </summary>
-              <p className="pb-5 pr-8 leading-relaxed text-ink-soft">{x.answer}</p>
-            </details>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-6">{shown.length > 0 && <Faqs items={shown} />}</div>
     </div>
   );
 }

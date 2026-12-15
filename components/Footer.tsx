@@ -5,14 +5,11 @@ import { siteConfig } from "@/lib/config";
 import CookieSettingsLink from "./CookieSettingsLink";
 
 const NAV_LINKS = [
-  { href: "/#home", label: "Home" },
-  { href: "/#services", label: "Services" },
+  { href: "/", label: "Home" },
   { href: "/help", label: "What we help with" },
   { href: "/about", label: "Meet Diana" },
   { href: "/questions", label: "Questions" },
   { href: "/#contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy policy" },
-  { href: "/terms", label: "Terms & conditions" },
 ];
 
 export default function Footer() {
@@ -23,9 +20,8 @@ export default function Footer() {
           <div>
             <Logo tone="light" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/70">
-              {siteConfig.tagline}. One-on-one personal training in{" "}
-              {siteConfig.location.split(",")[0]}, focused on training after
-              injury, mobility, and strength.
+              {siteConfig.tagline}. One-on-one personal training
+              for adults and youth athletes.
             </p>
           </div>
 
@@ -55,23 +51,6 @@ export default function Footer() {
                   </svg>
                   Send a message
                 </Link>
-              </li>
-              <li className="flex items-center gap-3 text-cream/80">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                {siteConfig.location}
               </li>
             </ul>
 
@@ -127,7 +106,7 @@ export default function Footer() {
             <h2 className="text-sm font-bold uppercase tracking-widest text-teal">
               Quick links
             </h2>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-2 text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -145,7 +124,7 @@ export default function Footer() {
         <div className="mt-12 border-t border-cream/15 pt-6 text-center">
           <p className="text-sm leading-loose text-cream/75">
             © {new Date().getFullYear()} <BrandName tone="light" /> ·{" "}
-            {siteConfig.trainerName} · {siteConfig.location} · All rights
+            {siteConfig.trainerName} · All rights
             reserved. ·{" "}
             <Link href="/privacy" className="inline-flex min-h-11 items-center underline hover:text-teal">
               Privacy
