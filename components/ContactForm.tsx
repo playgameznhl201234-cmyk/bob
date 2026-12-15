@@ -163,7 +163,14 @@ export default function ContactForm() {
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </span>
-        <h3 className="font-heading text-2xl text-brand">
+        <h3
+          ref={(el) => {
+            el?.focus({ preventScroll: true });
+            el?.scrollIntoView({ block: "center" });
+          }}
+          tabIndex={-1}
+          className="font-heading text-2xl text-brand outline-none"
+        >
           Thanks{firstName ? `, ${firstName}` : ""}!
         </h3>
         <p className="max-w-sm leading-relaxed text-ink-soft">

@@ -31,19 +31,27 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
-  // While the phone menu is open: the page behind stays put, and Escape closes it.
+  // While the phone menu is open: the page behind stays put and out of reach, Escape closes it,
+  // and turning the device to a wide screen closes it too.
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
+    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    behind.forEach((el) => (el.inert = open));
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
       toggle.current?.focus();
     };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => setOpen(false);
+    wide.addEventListener("change", onWide);
     window.addEventListener("keydown", onKey);
     return () => {
+      wide.removeEventListener("change", onWide);
       window.removeEventListener("keydown", onKey);
       document.documentElement.classList.remove("menu-open");
+      behind.forEach((el) => (el.inert = false));
     };
   }, [open]);
 
@@ -110,7 +118,7 @@ export default function Header() {
           open ? "visible grid-rows-[1fr] border-b border-line shadow-float" : "invisible grid-rows-[0fr]"
         }`}
       >
-        <div className="min-h-0 px-4">
+        <div className="max-h-[calc(100dvh-4rem)] min-h-0 overflow-y-auto px-4">
           <ul className="pt-2">
             {NAV_LINKS.map((link) => (
               <li key={link.href} className="border-b border-line">

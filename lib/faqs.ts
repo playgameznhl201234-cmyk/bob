@@ -12,7 +12,7 @@ export const FAQS = [
   {
     question: "I'm a complete beginner. Is that okay?",
     answer:
-      "Yes. If you've never touched a weight, I'll show you how everything works from the beginning. You won't be expected to know any of it.",
+      "Yes. You're welcome exactly as you are, and every session is guided. The free session is an easy way to see if it feels right.",
   },
   {
     question: "What happens in the free 30-minute session?",
@@ -27,12 +27,12 @@ export const FAQS = [
   {
     question: "I've been away from training for a long time. Where do I begin?",
     answer:
-      "With what you can do comfortably now. We start lighter than you remember, get the movements right, and add a little at a time.",
+      "With what your body can do today. I look at how you move, and we rebuild strength and movement quality step by step.",
   },
   {
     question: "Do you train teens and youth athletes?",
     answer:
-      "Yes. A lot of my work is with young athletes building strength and movement quality for their sport. A parent or guardian books for anyone under 18.",
+      "Yes. A lot of my work is with young athletes building strength and movement quality for their sport. Sessions for minors are arranged with a parent or guardian.",
   },
   {
     question: "What languages do you coach in?",
