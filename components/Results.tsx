@@ -113,7 +113,7 @@ export default function Results() {
           </div>
         </>
       )}
-      <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-white/60">
+      <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-white/70">
         Results shown are individual experiences, shared with the clients&rsquo;
         permission. They are not a promise of the results you will get.
         Diana is a personal trainer, not a medical professional.

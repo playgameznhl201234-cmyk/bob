@@ -45,16 +45,15 @@ export default function CookieConsent() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="consent-title"
-      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl border border-line bg-white p-5 shadow-float sm:bottom-5"
+      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-2xl border border-line bg-white p-4 shadow-float sm:bottom-5 sm:p-5"
     >
-      <h2 id="consent-title" className="font-heading text-lg text-brand">
+      <h2 id="consent-title" className="font-heading text-base text-brand sm:text-lg">
         Your privacy choices
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-        We only use what the site needs to work. One optional service is
-        available: Google reCAPTCHA, a spam check on the contact form that
-        sends a little data to Google. Without it, you get a simple slider
-        check instead. Read our{" "}
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+        We only use what the site needs. One optional service: Google
+        reCAPTCHA, a spam check on the contact form that sends a little data to
+        Google. Without it you get a slider check. Read our{" "}
         <Link href="/privacy" className="font-semibold text-brand underline">
           privacy policy
         </Link>
@@ -71,7 +70,7 @@ export default function CookieConsent() {
                 pop-up. Always on.
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">
+            <span className="shrink-0 rounded-full bg-brand/10 px-3 py-1 text-sm font-bold text-brand">
               Always on
             </span>
           </div>
@@ -106,12 +105,12 @@ export default function CookieConsent() {
         </div>
       )}
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex">
         {open ? (
           <button
             type="button"
             onClick={() => choose(recaptcha)}
-            className="cursor-pointer rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-deep sm:flex-1"
+            className="col-span-2 cursor-pointer rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-deep sm:order-1 sm:flex-1"
           >
             Save my choices
           </button>
@@ -119,7 +118,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="cursor-pointer rounded-full border border-brand/30 px-5 py-3 text-sm font-semibold text-brand hover:border-brand sm:flex-1"
+            className="col-span-2 order-last min-h-11 cursor-pointer rounded-full px-5 py-2 text-sm font-semibold text-brand underline underline-offset-4 hover:text-brand-deep sm:order-first sm:flex-1 sm:border sm:border-brand/30 sm:no-underline sm:hover:border-brand"
           >
             Customize
           </button>

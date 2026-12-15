@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { siteConfig } from "@/lib/config";
 
 /**
@@ -14,15 +14,7 @@ export default function IntroVideo() {
   const intro = siteConfig.introVideo;
   const photo = siteConfig.firstVisitPhotos[1];
   const videoRef = useRef<HTMLVideoElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
-
-  // The card drifts up slightly slower than the page, so it feels like it floats.
-  const { scrollYProgress } = useScroll({
-    target: frameRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [24, -24]);
 
   function play() {
     setStarted(true);
@@ -30,14 +22,13 @@ export default function IntroVideo() {
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]" ref={frameRef}>
+    <div className="relative mx-auto w-full max-w-md sm:max-w-[21rem]">
       <div
         aria-hidden="true"
-        className="drift absolute -inset-6 rounded-[3rem] bg-teal/30 blur-3xl"
+        className="absolute -inset-6 rounded-[3rem] bg-teal/30 blur-3xl"
       />
-      <motion.div
-        style={{ y }}
-        className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-[6px] border-white/90 bg-night shadow-float ring-1 ring-white/20"
+      <div
+        className="relative aspect-[4/3] overflow-hidden sm:aspect-[4/5] rounded-[2rem] border-[6px] border-white/90 bg-night shadow-float ring-1 ring-white/20"
       >
         {intro.src ? (
           <>
@@ -67,7 +58,7 @@ export default function IntroVideo() {
                   aria-label="Play video: Meet Diana"
                   className="absolute inset-0 flex cursor-pointer flex-col items-center justify-end gap-3 bg-gradient-to-t from-night/80 via-transparent to-transparent pb-7 focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white"
                 >
-                  <span className="pulse-ring flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-coral-deep text-white shadow-float">
+                  <span className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-coral-deep text-white shadow-float">
                     <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1">
                       <path d="M8 5v14l11-7z" />
                     </svg>
@@ -89,18 +80,16 @@ export default function IntroVideo() {
             className="object-cover object-[35%_50%]"
           />
         )}
-      </motion.div>
+      </div>
 
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         className="absolute -right-3 bottom-16 hidden rounded-2xl bg-teal px-4 py-3 text-sm font-bold text-night shadow-float sm:block lg:-right-14"
       >
         Adults &amp;
         <br />
         youth athletes
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -94,7 +94,7 @@ export default function ConsultPopup() {
             onClick={dismiss}
             className="mt-4 block rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-deep"
           >
-            Book my free assessment
+            Book a free assessment
           </motion.a>
         </motion.aside>
       )}

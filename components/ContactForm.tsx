@@ -347,7 +347,7 @@ export default function ContactForm() {
           <>
             <SlideToVerify onVerifiedChange={setVerified} />
             {RECAPTCHA_SITE_KEY !== "" && (
-              <p className="text-xs text-ink-soft">
+              <p className="text-sm text-ink-soft">
                 Prefer Google&rsquo;s spam check?{" "}
                 <button
                   type="button"
@@ -399,7 +399,7 @@ export default function ContactForm() {
           {status === "sending" ? "Sending…" : "Request my free assessment"}
         </Button>
 
-        <p className="text-center text-xs leading-relaxed text-ink-soft">
+        <p className="text-center text-sm leading-relaxed text-ink-soft">
           No spam, no sales pressure — your details are only used to get back
           to you about your assessment. See our{" "}
           <a

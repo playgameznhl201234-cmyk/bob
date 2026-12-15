@@ -5,6 +5,7 @@ import Reveal from "./Reveal";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import Button from "./ui/Button";
+import { bookHref } from "@/lib/config";
 
 const FEATURES = [
   "A thoughtful movement & history assessment before any workout",
@@ -80,8 +81,8 @@ export default function Services() {
               </li>
             ))}
           </ul>
-          <Button href="#contact" className="mt-8">
-            Book in-person training
+          <Button href={bookHref("visit")} className="mt-8">
+            Book a free assessment
           </Button>
         </motion.article>
       </Reveal>

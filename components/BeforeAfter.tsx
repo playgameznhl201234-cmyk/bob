@@ -197,13 +197,13 @@ export default function BeforeAfter({
       {/* Labels */}
       <motion.span
         style={{ opacity: beforeLabelOpacity }}
-        className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-ink/75 px-3 py-1 text-xs font-bold uppercase tracking-wide text-cream backdrop-blur-sm"
+        className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-ink/80 px-3 py-1 text-sm font-bold uppercase tracking-wide text-cream backdrop-blur-sm"
       >
         Before
       </motion.span>
       <motion.span
         style={{ opacity: afterLabelOpacity }}
-        className="pointer-events-none absolute right-3 top-3 rounded-full bg-teal-deep/85 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-sm"
+        className="pointer-events-none absolute right-3 top-3 rounded-full bg-teal-ink px-3 py-1 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm"
       >
         After
       </motion.span>
@@ -257,7 +257,7 @@ export default function BeforeAfter({
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: dragging ? 0 : 1, y: dragging ? 8 : 0 }}
         transition={{ duration: 0.3 }}
-        className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-ink/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-cream backdrop-blur-sm"
+        className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-ink/80 px-3 py-1 text-sm font-semibold uppercase tracking-wide text-cream backdrop-blur-sm"
       >
         Drag to compare
       </motion.span>

@@ -56,7 +56,7 @@ export default function StickyBookBar() {
           className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-3 pt-3 backdrop-blur-md md:hidden"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
-          <Button href={bookHref("sticky")} variant="accent" className="pulse-ring w-full shadow-float">
+          <Button href={bookHref("sticky")} variant="accent" className="w-full shadow-float">
             Book a free assessment
           </Button>
         </motion.div>

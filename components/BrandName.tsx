@@ -18,7 +18,7 @@ export default function BrandName({
       </span>
       <span
         className={`font-script font-bold ${
-          tone === "light" ? "text-teal" : "text-teal-deep"
+          tone === "light" ? "text-teal" : "text-teal-ink"
         }`}
         style={{ fontSize: "1.25em", lineHeight: 1 }}
       >

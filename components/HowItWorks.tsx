@@ -3,12 +3,14 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Section from "./ui/Section";
+import Button from "./ui/Button";
+import { bookHref } from "@/lib/config";
 import SectionHeading from "./ui/SectionHeading";
 
 const STEPS = [
   {
-    title: "Get to know you",
-    body: "We begin with a full movement screen and a conversation about your history and goals — understanding your body always comes before any workout.",
+    title: "A free 30-minute assessment, in person",
+    body: "Diana asks about your goals and watches how you move. You leave with an outline of your first four weeks, whether or not you decide to train with her.",
   },
   {
     title: "Your personalized plan",
@@ -41,7 +43,6 @@ export default function HowItWorks() {
     <Section id="how-it-works" labelledBy="how-heading" width="prose">
       <SectionHeading
         id="how-heading"
-        eyebrow="The method"
         title="How it works"
         intro="A simple, supportive process — the same caring approach for every client, always meeting you exactly where you are."
       />
@@ -69,6 +70,15 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
+
+      <div className="mt-12 text-center">
+        <Button href={bookHref("visit")} variant="accent" size="lg" className="w-full sm:w-auto">
+          Book a free assessment
+        </Button>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+          Ongoing training prices are private. Diana explains them at your assessment, with no pressure.
+        </p>
+      </div>
     </Section>
   );
 }

@@ -38,7 +38,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/#contact"
-                  className="flex items-center gap-3 text-cream/80 transition-colors hover:text-teal"
+                  className="flex min-h-11 items-center gap-3 text-cream/80 transition-colors hover:text-teal"
                 >
                   <svg
                     width="18"
@@ -133,7 +133,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-cream/80 transition-colors hover:text-teal"
+                    className="inline-flex min-h-11 items-center text-cream/80 transition-colors hover:text-teal"
                   >
                     {link.label}
                   </Link>
@@ -144,21 +144,21 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-cream/15 pt-6 text-center">
-          <p className="text-xs text-cream/60">
+          <p className="text-sm leading-loose text-cream/75">
             © {new Date().getFullYear()} <BrandName tone="light" /> ·{" "}
             {siteConfig.trainerName} · {siteConfig.location} · All rights
             reserved. ·{" "}
-            <Link href="/privacy" className="underline hover:text-teal">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center underline hover:text-teal">
               Privacy
             </Link>{" "}
             ·{" "}
-            <Link href="/terms" className="underline hover:text-teal">
+            <Link href="/terms" className="inline-flex min-h-11 items-center underline hover:text-teal">
               Terms
             </Link>{" "}
             ·{" "}
-            <CookieSettingsLink className="cursor-pointer underline hover:text-teal" />
+            <CookieSettingsLink className="inline-block cursor-pointer py-2 underline hover:text-teal" />
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-cream/45">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-cream/70">
             The content on this website is provided for general information
             only and is not medical advice. Always consult a qualified health
             professional before beginning any new exercise program.

@@ -26,14 +26,14 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
     >
       {/* ambient colour */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="drift absolute -left-24 top-0 h-80 w-80 rounded-full bg-brand/50 blur-3xl" />
-        <div className="drift absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl [animation-delay:-6s]" />
+        <div className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-brand/50 blur-3xl" />
+        <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(47,213,200,0.12),transparent_60%)]" />
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24 lg:pt-20">
         <div className="text-center lg:text-left">
-          <p className="rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-teal">
+          <p className="rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-bold uppercase tracking-widest text-teal">
             <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
             Personal training · Saskatoon
           </p>
@@ -73,21 +73,21 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
               href={bookHref("hero")}
               variant="accent"
               size="lg"
-              className="pulse-ring w-full sm:w-auto"
+              className="w-full sm:w-auto"
             >
               Book a free assessment
             </Button>
             <Button
-              href="#first-visit"
+              href="#how-it-works"
               variant="onNight"
               size="lg"
               className="w-full sm:w-auto"
             >
-              See your first visit
+              See how it works
             </Button>
           </div>
 
-          <ul className="rise mt-8 flex flex-wrap justify-center gap-2 [--d:400ms] lg:justify-start">
+          <ul className="rise mt-8 hidden flex-wrap justify-center gap-2 [--d:400ms] sm:flex lg:justify-start">
             {PROOF.map((item) => (
               <li
                 key={item}

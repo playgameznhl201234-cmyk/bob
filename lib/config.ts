@@ -50,7 +50,7 @@ export const siteConfig = {
  * (booking not yet live) every button scrolls to the contact form, so nothing
  * is ever a dead link. `src` records which button led to the booking.
  */
-export function bookHref(src: "hero" | "sticky" | "visit" | "stories" | "banner" | "popup" | "nav") {
+export function bookHref(src: "hero" | "sticky" | "visit" | "stories" | "banner" | "popup" | "nav" | "contact") {
   if (!siteConfig.bookingUrl) return "#contact";
   const url = siteConfig.bookingUrl.replace(/\/+$/, "");
   return `${url}?src=${src}`;
