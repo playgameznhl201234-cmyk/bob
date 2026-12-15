@@ -36,23 +36,29 @@ export default function Results() {
   }, []);
 
   return (
-    <Section id="results" tone="warm" labelledBy="results-heading" innerClassName="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
-      <div>
-        <SectionHeading
-          id="results-heading"
-          title="Real people, real progress"
-          intro="Same client, same exercise. He went from a light dumbbell and a cautious hinge to a loaded barbell with confident control."
-          align="left"
-        />
-        <p className="mt-4 font-semibold text-ink">Seated good morning. Drag the photo to compare.</p>
-        <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-soft">
-          One person&rsquo;s experience, shared with his permission. It isn&rsquo;t a promise of the results you will
-          get.
-        </p>
-      </div>
-      <figure ref={frame} className="mx-auto w-full max-w-md overflow-hidden rounded-3xl shadow-card">
+    <Section id="results" tone="warm" border="top" labelledBy="results-heading">
+      <SectionHeading
+        id="results-heading"
+        eyebrow="Client results"
+        title="Real people, real progress"
+        intro="Different bodies, different starting points. Every one supported with care, patience, and a plan made just for them."
+      />
+      <figure
+        ref={frame}
+        className="mx-auto mt-10 max-w-md overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+      >
         {near ? <BeforeAfter {...RESULT} /> : <Still />}
+        <figcaption className="p-6">
+          <span className="block font-heading text-xl text-brand">Seated good morning progression</span>
+          <span className="mt-2 block text-[15px] leading-relaxed text-ink-soft">
+            From a light dumbbell and a cautious hinge to a loaded barbell with confident control. Drag the slider to
+            compare.
+          </span>
+        </figcaption>
       </figure>
+      <p className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed text-ink-soft">
+        One person&rsquo;s experience, shared with his permission. It isn&rsquo;t a promise of the results you will get.
+      </p>
     </Section>
   );
 }

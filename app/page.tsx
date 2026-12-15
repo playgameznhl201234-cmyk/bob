@@ -59,17 +59,17 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Section id="goals" labelledBy="goals-heading" className="border-t border-line">
+        <Results />
+        <Section id="goals" labelledBy="goals-heading">
           <SectionHeading id="goals-heading" title="What do you want to get back to?" />
           <GoalCards heading="h3" />
         </Section>
         <About />
         <Testimonials />
-        <Results />
-        <HowItWorks />
         <StudioGallery />
-        <FAQ />
+        <HowItWorks />
         <CtaBanner />
+        <FAQ />
         <Consultation />
       </main>
       <Footer />
