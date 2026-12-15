@@ -42,8 +42,8 @@ export default function TermsPage() {
 
       <h2>Booking and services</h2>
       <p>
-        Submitting the contact form or booking a free assessment requests an
-        assessment; it does not by itself create a coaching agreement.
+        Submitting the contact form or booking a free session requests a
+        session; it does not by itself create a coaching agreement.
         Training services, scheduling, and payment terms are agreed separately
         before coaching begins.
       </p>
@@ -54,7 +54,7 @@ export default function TermsPage() {
         give accurate details. If you book for a young person, you confirm that
         you are their parent or legal guardian. We may cancel or change a time
         if something comes up and will let you know using the details you gave.
-        The free assessment is not medical care, and Diana does not diagnose or
+        The free session is not medical care, and Diana does not diagnose or
         treat injuries.
       </p>
 

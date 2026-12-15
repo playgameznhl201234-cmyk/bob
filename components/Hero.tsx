@@ -8,7 +8,7 @@ import type { GoogleRating } from "@/lib/google-reviews";
 const PROOF = [
   "One-on-one, in person",
   "Adults and youth athletes",
-  "Free 30-minute assessment",
+  "Free 30-minute session",
 ];
 
 /**
@@ -64,7 +64,7 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
           </h1>
           <p className="rise mx-auto mt-6 max-w-xl text-lead text-white/80 [--d:200ms] lg:mx-0">
             One-on-one personal training for adults and youth athletes. Start
-            with a free 30-minute, in-person assessment: Diana learns your
+            with a free 30-minute, in-person session: Diana learns your
             goals, watches how you move, and maps your first four weeks.
           </p>
 
@@ -75,7 +75,7 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
               size="lg"
               className="w-full sm:w-auto"
             >
-              Book a free assessment
+              Book a free 30-min session
             </Button>
             <Button
               href="#how-it-works"
@@ -86,6 +86,9 @@ export default function Hero({ googleRating }: { googleRating?: GoogleRating | n
               See how it works
             </Button>
           </div>
+          <p className="rise mt-4 text-[15px] text-white/80 [--d:350ms]">
+            30 minutes with Diana, in person. Free, with no commitment.
+          </p>
 
           <ul className="rise mt-8 hidden flex-wrap justify-center gap-2 [--d:400ms] sm:flex lg:justify-start">
             {PROOF.map((item) => (

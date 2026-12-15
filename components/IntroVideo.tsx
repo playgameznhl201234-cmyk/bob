@@ -39,7 +39,7 @@ export default function IntroVideo() {
               controls={started}
               playsInline
               preload="none"
-              aria-label="Meet Diana: how she coaches and what your free assessment is like"
+              aria-label="Meet Diana: how she coaches and what your free session is like"
               controlsList="nodownload noplaybackrate noremoteplayback"
               disablePictureInPicture
               onContextMenu={(e) => e.preventDefault()}

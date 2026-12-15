@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   title: "PainFreeDiana | Personal Trainer in Saskatoon — Move Pain-Free",
   description:
-    "One-on-one personal training in Saskatoon with Diana Kovalenko. Supportive strength, mobility, and return-to-training coaching — helping you move pain-free, build resilience, and thrive. Book a free assessment.",
+    "One-on-one personal training in Saskatoon with Diana Kovalenko. Supportive strength, mobility, and return-to-training coaching — helping you move pain-free, build resilience, and thrive. Book a free 30-min session.",
   keywords: [
     "personal trainer Saskatoon",
     "training after injury",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PainFreeDiana | Move Pain-Free, Feel Strong & Thrive",
     description:
-      "Supportive one-on-one personal training in Saskatoon focused on training after injury, mobility, and lasting strength. Book a free assessment with Diana Kovalenko.",
+      "Supportive one-on-one personal training in Saskatoon focused on training after injury, mobility, and lasting strength. Book a free 30-min session with Diana Kovalenko.",
     type: "website",
     locale: "en_CA",
     siteName: "PainFreeDiana",

@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <p>
         The only personal information we collect is what you type in: on the
-        contact form or the free-assessment booking page, that is your name,
+        contact form or the free-session booking page, that is your name,
         email address, phone number, what you would like to work on, a time you
         choose, and anything you add in the message or notes field. If a
         parent or guardian books for a young person, we also collect the young
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
       <h2>How we use it</h2>
       <p>
         Your details are used to respond to your request, schedule and run your
-        free assessment, and communicate with you about training services. We
+        free session, and communicate with you about training services. We
         do not sell, rent, or share your information with anyone for
         marketing.
       </p>
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
         from your own email app.
       </p>
       <p>
-        Free-assessment bookings are saved in Diana&rsquo;s private scheduling
+        Free-session bookings are saved in Diana&rsquo;s private scheduling
         system, which is hosted online and protected by a login that only she
         uses. This website is hosted by Vercel. Our service providers (FormSubmit,
         Vercel, the scheduling system&rsquo;s database host, and Google if you

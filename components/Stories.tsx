@@ -99,7 +99,7 @@ export default function Stories() {
       </p>
       <div className="mt-6 text-center">
         <Button href={bookHref("stories")} variant="accent" size="lg" className="w-full sm:w-auto">
-          Book a free assessment
+          Book a free 30-min session
         </Button>
       </div>
     </Section>

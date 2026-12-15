@@ -3,7 +3,9 @@ import Hero from "@/components/Hero";
 import Stories from "@/components/Stories";
 import StudioGallery from "@/components/StudioGallery";
 import Testimonials from "@/components/Testimonials";
-import Problem from "@/components/Problem";
+import GoalCards from "@/components/GoalCards";
+import Section from "@/components/ui/Section";
+import SectionHeading from "@/components/ui/SectionHeading";
 import HowItWorks from "@/components/HowItWorks";
 import Services from "@/components/Services";
 import Results from "@/components/Results";
@@ -69,9 +71,16 @@ export default async function Home() {
       <Header />
       <main id="main">
         <Hero googleRating={googleRating} />
+        <Section id="goals" labelledBy="goals-heading">
+          <SectionHeading
+            id="goals-heading"
+            title="What do you want to get back to?"
+            intro="You don’t need to push harder. You need a plan that honours your body, your history, and where you want to go."
+          />
+          <GoalCards heading="h3" />
+        </Section>
         <Stories />
         <Testimonials />
-        <Problem />
         <StudioGallery />
         <HowItWorks />
         <Services />

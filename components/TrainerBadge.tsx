@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const FACTS = ["One-on-one, in person", "Adults and youth athletes", "Free 30-minute assessment"];
+const FACTS = ["One-on-one, in person", "Adults and youth athletes", "Free 30-minute session"];
 
 /**
  * Profile card for the Meet Diana page, styled like an ID badge on a lanyard.

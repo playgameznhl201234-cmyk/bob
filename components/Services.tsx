@@ -8,7 +8,7 @@ import Button from "./ui/Button";
 import { bookHref } from "@/lib/config";
 
 const FEATURES = [
-  "A thoughtful movement & history assessment before any workout",
+  "A look at how you move and your history, so the plan fits you",
   "Supportive, hands-on technique coaching every session",
   "Intensity guided week to week, always at your pace",
   "Progress celebrated — strength, mobility, and how you feel",
@@ -82,7 +82,7 @@ export default function Services() {
             ))}
           </ul>
           <Button href={bookHref("visit")} className="mt-8">
-            Book a free assessment
+            Book a free 30-min session
           </Button>
         </motion.article>
       </Reveal>

@@ -35,7 +35,7 @@ const inputClasses =
 
 /** Compose a mailto: link to Diana's inbox from the submitted fields. */
 function buildMailtoUrl(data: FormData) {
-  const subject = "Free assessment request — PainFreeDiana website";
+  const subject = "Free session request — PainFreeDiana website";
   const body = [
     `Name: ${data.get("name") ?? ""}`,
     `Email: ${data.get("email") ?? ""}`,
@@ -179,7 +179,7 @@ export default function ContactForm() {
         </h3>
         <p className="max-w-sm leading-relaxed text-ink-soft">
           Your request is in. I’ll get back to you within one business day to
-          set up your free assessment.
+          set up your free session.
         </p>
         <button
           type="button"
@@ -199,14 +199,14 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
-      aria-label="Request a free assessment"
+      aria-label="Request a free session"
     >
       {/* FormSubmit extras: subject line for the notification email +
           honeypot field for spam protection */}
       <input
         type="hidden"
         name="_subject"
-        value="New free assessment request — PainFreeDiana website"
+        value="New free session request — PainFreeDiana website"
       />
       <input
         type="text"
@@ -396,12 +396,12 @@ export default function ContactForm() {
           disabled={status === "sending"}
           className="w-full disabled:cursor-wait"
         >
-          {status === "sending" ? "Sending…" : "Request my free assessment"}
+          {status === "sending" ? "Sending…" : "Request my free session"}
         </Button>
 
         <p className="text-center text-sm leading-relaxed text-ink-soft">
           No spam, no sales pressure — your details are only used to get back
-          to you about your assessment. See our{" "}
+          to you about your session. See our{" "}
           <a
             href="/privacy"
             className="underline underline-offset-2 hover:text-brand"

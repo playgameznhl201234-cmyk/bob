@@ -11,7 +11,7 @@ import { NOT_MEDICAL } from "@/lib/goals";
 export const metadata: Metadata = {
   title: "Meet Diana Kovalenko | Personal Trainer in Saskatoon",
   description:
-    "Meet Diana Kovalenko, a Saskatoon personal trainer who coaches adults and youth athletes one-on-one. Book a free 30-minute assessment.",
+    "Meet Diana Kovalenko, a Saskatoon personal trainer who coaches adults and youth athletes one-on-one. Book a free 30-minute session.",
 };
 
 // DRAFT: wording is the About text already on the home page, reused as is.
@@ -43,7 +43,7 @@ export default function AboutPage() {
             </p>
           </div>
           <Button href={bookHref("visit")} variant="accent" size="lg" className="mt-8 w-full sm:w-auto">
-            Book a free assessment
+            Book a free 30-min session
           </Button>
         </div>
       </Section>
@@ -52,7 +52,7 @@ export default function AboutPage() {
         <SectionHeading id="about-way-heading" eyebrow="How Diana coaches" title="Understand you first, then train" />
         <ul className="mt-10 grid gap-5 sm:grid-cols-3">
           {[
-            ["Understanding you first", "Nobody gets a workout on day one. We start by understanding how you move and what your body needs."],
+            ["Understanding you first", "We start by understanding how you move and what your body needs."],
             ["Grounded in what works", "No quick fixes or fleeting trends, just caring, thoughtful coaching grounded in solid principles of movement and strength."],
             ["Working with your body", "We work with your body, not against it, so progress is steady and you feel supported."],
           ].map(([t, b]) => (

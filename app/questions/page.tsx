@@ -8,20 +8,20 @@ import { FAQS } from "@/lib/faqs";
 export const metadata: Metadata = {
   title: "Questions | PainFreeDiana, Saskatoon personal training",
   description:
-    "Answers to common questions about one-on-one personal training with Diana Kovalenko in Saskatoon and the free 30-minute assessment.",
+    "Answers to common questions about one-on-one personal training with Diana Kovalenko in Saskatoon and the free 30-minute session.",
 };
 
 // DRAFT: the extra answers below are written only from facts already on the site.
 // Diana to approve before this page goes live.
 const EXTRA = [
   {
-    question: "Is the assessment really free?",
-    answer: "Yes. The 30-minute assessment is free, with no pressure to sign up for anything afterwards.",
+    question: "Is the 30-minute session really free?",
+    answer: "Yes. The 30-minute session is free, with no pressure to sign up for anything afterwards.",
   },
   {
-    question: "How do I book the assessment?",
+    question: "How do I book my free session?",
     answer:
-      "Use the Book a free assessment button on any page. You choose a time, shown in Saskatoon time, and the exact location details are sent to you after you book.",
+      "Use the Book a free 30-min session button on any page. You choose a time, shown in Saskatoon time, and the exact location details are sent to you after you book.",
   },
   {
     question: "Can a parent book for their teen?",

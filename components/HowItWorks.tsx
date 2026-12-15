@@ -9,7 +9,7 @@ import SectionHeading from "./ui/SectionHeading";
 
 const STEPS = [
   {
-    title: "A free 30-minute assessment, in person",
+    title: "A free 30-minute session, in person",
     body: "Diana asks about your goals and watches how you move. You leave with an outline of your first four weeks, whether or not you decide to train with her.",
   },
   {
@@ -73,10 +73,10 @@ export default function HowItWorks() {
 
       <div className="mt-12 text-center">
         <Button href={bookHref("visit")} variant="accent" size="lg" className="w-full sm:w-auto">
-          Book a free assessment
+          Book a free 30-min session
         </Button>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
-          Ongoing training prices are private. Diana explains them at your assessment, with no pressure.
+          Ongoing training prices are private. Diana explains them at your free session, with no pressure.
         </p>
       </div>
     </Section>

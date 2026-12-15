@@ -46,7 +46,7 @@ export const siteConfig = {
 };
 
 /**
- * Where a "Book a free assessment" button goes. While `bookingUrl` is empty
+ * Where a "Book a free 30-min session" button goes. While `bookingUrl` is empty
  * (booking not yet live) every button scrolls to the contact form, so nothing
  * is ever a dead link. `src` records which button led to the booking.
  */

@@ -7,7 +7,7 @@ import BrandName from "./BrandName";
 const DIFFERENTIATORS = [
   {
     title: "Understanding you first",
-    body: "Nobody gets a workout on day one. We start by understanding how you move and what your body needs, so everything after fits you.",
+    body: "We start by understanding how you move and what your body needs, so everything after fits you.",
   },
   {
     title: "Grounded in what works",

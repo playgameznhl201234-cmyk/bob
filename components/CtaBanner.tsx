@@ -8,7 +8,7 @@ import { bookHref } from "@/lib/config";
 export default function CtaBanner() {
   return (
     <section
-      aria-label="Book a free assessment"
+      aria-label="Book a free 30-min session"
       className="relative overflow-hidden bg-night"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -25,7 +25,7 @@ export default function CtaBanner() {
             you are and where you&rsquo;d love to be.
           </p>
           <Button href={bookHref("banner")} variant="accent" size="lg" className="mt-8">
-            Book a free assessment
+            Book a free 30-min session
           </Button>
         </Reveal>
       </div>

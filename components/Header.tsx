@@ -49,7 +49,7 @@ export default function Header({ home = true }: { home?: boolean }) {
           <Logo />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.href.slice(1);
             return (
@@ -68,13 +68,13 @@ export default function Header({ home = true }: { home?: boolean }) {
             );
           })}
           <Button href={bookHref("nav")} size="sm" variant="accent">
-            Book a free assessment
+            Book a free 30-min session
           </Button>
         </nav>
 
         <button
           type="button"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-brand lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -117,7 +117,7 @@ export default function Header({ home = true }: { home?: boolean }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="absolute inset-x-0 top-full overflow-hidden border-b border-t border-line bg-cream shadow-float md:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-t border-line bg-cream shadow-float lg:hidden"
           >
             <div className="px-4 pb-6 pt-2">
               <ul>
@@ -145,7 +145,7 @@ export default function Header({ home = true }: { home?: boolean }) {
                 className="mt-3 w-full"
                 onClick={() => setOpen(false)}
               >
-                Book a free assessment
+                Book a free 30-min session
               </Button>
             </div>
           </motion.nav>

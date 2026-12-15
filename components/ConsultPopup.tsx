@@ -7,7 +7,7 @@ import { bookHref } from "@/lib/config";
 const DISMISS_KEY = "pfd-consult-popup-dismissed";
 
 /**
- * A gentle, dismissible invitation to book a free assessment. Appears once the
+ * A gentle, dismissible invitation to book a free session. Appears once the
  * visitor has scrolled past the hero, only if they haven't dismissed or
  * booked before (remembered in localStorage). Desktop only — on mobile the
  * sticky book bar already fills this role.
@@ -52,8 +52,8 @@ export default function ConsultPopup() {
           exit={{ opacity: 0, y: 24, scale: 0.96 }}
           transition={{ type: "spring", stiffness: 260, damping: 24 }}
           role="dialog"
-          aria-label="Book a free assessment"
-          className="fixed bottom-6 right-6 z-40 hidden w-80 rounded-2xl border border-line bg-white p-6 shadow-xl md:block"
+          aria-label="Book a free 30-min session"
+          className="fixed bottom-6 right-6 z-40 hidden w-80 rounded-2xl border border-line bg-white p-6 shadow-xl lg:block"
         >
           <button
             type="button"
@@ -78,7 +78,7 @@ export default function ConsultPopup() {
           </button>
 
           <p className="text-sm font-bold uppercase tracking-widest text-teal-ink">
-            Free assessment
+            Free session
           </p>
           <h2 className="mt-2 font-heading text-xl text-brand">
             Ready to feel your best?
@@ -94,7 +94,7 @@ export default function ConsultPopup() {
             onClick={dismiss}
             className="mt-4 block rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-deep"
           >
-            Book a free assessment
+            Book a free 30-min session
           </motion.a>
         </motion.aside>
       )}

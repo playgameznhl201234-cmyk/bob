@@ -6,7 +6,7 @@ import Button from "./ui/Button";
 import { bookHref } from "@/lib/config";
 
 /**
- * Mobile-only "Book a free assessment" bar pinned to the bottom of the
+ * Mobile-only "Book a free 30-min session" bar pinned to the bottom of the
  * screen. Appears after scrolling past the hero, and hides while the contact
  * section is on screen so it never covers the form.
  */
@@ -53,11 +53,11 @@ export default function StickyBookBar() {
           animate={{ y: 0 }}
           exit={{ y: 96 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-3 pt-3 backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-3 pt-3 backdrop-blur-md lg:hidden"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
           <Button href={bookHref("sticky")} variant="accent" className="w-full shadow-float">
-            Book a free assessment
+            Book a free 30-min session
           </Button>
         </motion.div>
       )}
