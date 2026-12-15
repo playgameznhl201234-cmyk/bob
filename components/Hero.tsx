@@ -49,7 +49,7 @@ export default function Hero() {
             src={photo.src}
             alt={photo.alt}
             fill
-            loading="eager"
+            preload
             fetchPriority="high"
             sizes="(min-width: 1152px) 580px, (min-width: 1024px) 50vw, 100vw"
             className="object-cover"
