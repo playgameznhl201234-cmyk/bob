@@ -15,7 +15,7 @@ const CAPTIONS = [
 
 /**
  * The studio as an image accordion: tap or hover a photo and it opens wide while the
- * other folds back. The whole frame also grows from inset to full width as it scrolls
+ * other folds back. The whole frame also scales up from slightly inset to full size as it scrolls
  * into view (skipped for anyone who asked for less motion).
  */
 export default function StudioGallery() {
@@ -25,8 +25,7 @@ export default function StudioGallery() {
   const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "center center"] });
-  const width = useTransform(scrollYProgress, [0, 1], ["84%", "100%"]);
-  const radius = useTransform(scrollYProgress, [0, 1], [32, 16]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
 
   return (
     <Section id="studio" tone="night" labelledBy="studio-heading">
@@ -39,7 +38,7 @@ export default function StudioGallery() {
       />
       <div ref={frame} className="mt-12 flex justify-center">
         <motion.div
-          style={reduce ? undefined : { width, borderRadius: radius }}
+          style={reduce ? undefined : { scale }}
           className="flex h-[34rem] w-full flex-col gap-3 overflow-hidden md:h-[30rem] md:flex-row"
         >
           {photos.map((photo, i) => {

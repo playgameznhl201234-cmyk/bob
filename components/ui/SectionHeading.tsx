@@ -11,6 +11,7 @@ import Reveal from "../Reveal";
  */
 export default function SectionHeading({
   id,
+  as: Heading = "h2",
   eyebrow,
   title,
   intro,
@@ -21,6 +22,8 @@ export default function SectionHeading({
 }: {
   /** Matches the `labelledBy` given to the surrounding Section. */
   id?: string;
+  /** Use "h1" on inner pages, where this is the page's main heading. */
+  as?: "h1" | "h2";
   eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
@@ -46,16 +49,16 @@ export default function SectionHeading({
         </p>
       ) : null}
 
-      <h2
+      <Heading
         id={id}
         className={cn(
-          "font-heading text-h2",
+          "font-heading text-h2 text-balance",
           eyebrow && "mt-3",
           onBrand ? "text-white" : "text-brand",
         )}
       >
         {title}
-      </h2>
+      </Heading>
 
       {intro ? (
         <p

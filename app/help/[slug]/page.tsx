@@ -44,7 +44,7 @@ export default async function GoalPage({ params }: Props) {
         <Link href="/help" className="text-sm font-semibold text-brand underline-offset-4 hover:underline">
           ← What we help with
         </Link>
-        <h1 id="goal-heading" className="mt-4 font-heading text-h2 text-brand">
+        <h1 id="goal-heading" className="mt-4 font-heading text-h2 text-balance text-brand">
           {goal.title}
         </h1>
         <p className="mt-4 text-lead text-ink-soft">{goal.lead}</p>

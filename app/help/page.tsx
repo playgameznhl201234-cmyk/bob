@@ -17,6 +17,7 @@ export default function HelpIndex() {
       <Section labelledBy="help-heading">
         <SectionHeading
           id="help-heading"
+          as="h1"
           eyebrow="What we help with"
           title="Start with what you want to get back to"
           intro="Pick the one that sounds most like you. Every path starts with the same free 30-minute assessment."

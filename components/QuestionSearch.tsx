@@ -24,9 +24,12 @@ export default function QuestionSearch({ items }: { items: QA[] }) {
       <input
         id={id}
         type="search"
+        name="q"
+        autoComplete="off"
+        spellCheck={false}
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Search the questions"
+        placeholder="Search the questions…"
         className="w-full rounded-full border border-line-strong bg-white px-5 py-3.5 text-base text-ink shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       />
       <p className="mt-3 text-sm text-ink-soft" role="status" aria-live="polite">

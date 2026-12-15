@@ -39,6 +39,7 @@ export default function QuestionsPage() {
       <Section width="narrow" labelledBy="questions-heading">
         <SectionHeading
           id="questions-heading"
+          as="h1"
           eyebrow="Questions"
           title="Everything people ask before they start"
           intro="Type a word to find your answer. Can't find it? Send Diana a message from the contact section."

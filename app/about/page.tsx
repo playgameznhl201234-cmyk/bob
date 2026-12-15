@@ -29,7 +29,7 @@ export default function AboutPage() {
         />
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-teal-ink">Meet the trainer</p>
-          <h1 id="about-page-heading" className="mt-3 font-heading text-h2 text-brand">
+          <h1 id="about-page-heading" className="mt-3 font-heading text-h2 text-balance text-brand">
             Hi, I&rsquo;m Diana Kovalenko
           </h1>
           <div className="mt-5 space-y-4 text-lead text-ink-soft">
