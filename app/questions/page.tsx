@@ -25,7 +25,7 @@ const EXTRA = [
   },
   {
     question: "Can a parent book for their teen?",
-    answer: "Yes. The booking form lets a parent book for their teen, and sessions for minors are arranged with a parent or guardian.",
+    answer: "Yes. A parent can send the contact form for their teen, and sessions for minors are arranged with a parent or guardian.",
   },
   {
     question: "Will I leave with a plan?",

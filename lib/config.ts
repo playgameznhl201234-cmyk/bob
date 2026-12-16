@@ -16,15 +16,6 @@ export const siteConfig = {
    * the visitor's own email app, pre-addressed to this address.
    */
   email: "painfreediana@gmail.com",
-  /**
-   * Booking page URL — once Diana creates a Google Calendar appointment
-   * schedule (see README.md "Set up direct booking"), paste its share link
-   * here and a "book a time directly" button appears in the contact section.
-   * Leave empty to hide the button.
-   */
-  // Go-live switch: set NEXT_PUBLIC_BOOKING_URL (the dashboard's /book page) at build time.
-  // Left unset, every booking button falls back to the contact form.
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   studioPhotos: [
     { src: "/images/studio-sign.webp", caption: "The squat rack, with rings, cables and a bench" },
     { src: "/images/studio-cardio.webp", caption: "Dumbbells, an air bike and treadmills" },
@@ -36,13 +27,3 @@ export const siteConfig = {
   facebook: "https://www.facebook.com/profile.php?id=61572342303798",
 };
 
-/**
- * Where a "Book a free 30-min session" button goes. While `bookingUrl` is empty
- * (booking not yet live) every button scrolls to the contact form, so nothing
- * is ever a dead link. `src` records which button led to the booking.
- */
-export function bookHref(src: "hero" | "sticky" | "visit" | "stories" | "banner" | "popup" | "nav" | "contact") {
-  if (!siteConfig.bookingUrl) return "#contact";
-  const url = siteConfig.bookingUrl.replace(/\/+$/, "");
-  return `${url}?src=${src}`;
-}

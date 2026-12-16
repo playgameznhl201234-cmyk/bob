@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 /* PLACEHOLDER: this policy was drafted to match how the site actually works
-   (contact form → email, online booking, optional Google reCAPTCHA, hosting on
+   (contact form → email, optional Google reCAPTCHA, hosting on
    Vercel). It is NOT legal advice: have a lawyer in Saskatchewan review it
    before relying on it, and update it if analytics or other services are
    added later (and add the matching toggle in components/CookieConsent). */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="December 15, 2026">
+    <LegalPage title="Privacy policy" updated="December 16, 2026">
       <p>
         This policy explains what personal information{" "}
         <strong>{siteConfig.businessName}</strong> ({siteConfig.trainerName}) collects through this website, how it is used,
@@ -28,11 +28,7 @@ export default function PrivacyPage() {
       <p>
         The only personal information we collect is what you type in. On the
         contact form that is your name, email address and message, plus your
-        phone number, goal and preferred time if you choose to add them. On the
-        free-session booking page it is your name, email address, phone number,
-        what you would like to work on, the time you choose, and any note you add. If a
-        parent or guardian books for a young person, we also collect the young
-        person&rsquo;s name and age and the parent or guardian&rsquo;s name. We do
+        phone number, goal and preferred time if you choose to add them. We do
         not collect health information through this website, so please do not
         include it; Diana will talk with you about it in person. There are no
         user accounts and no hidden data collection.
@@ -61,16 +57,14 @@ export default function PrivacyPage() {
         from your own email app.
       </p>
       <p>
-        Free-session bookings are saved in Diana&rsquo;s private scheduling
-        system, which is hosted online and protected by a login that only she
-        uses. This website is hosted by Vercel. Our service providers (FormSubmit,
-        Vercel, the scheduling system&rsquo;s database host, and Google if you
+        This website is hosted by Vercel. Our service providers (FormSubmit,
+        Vercel, and Google if you
         choose reCAPTCHA) may store or process information on servers outside
         Canada, including in the United States, where the laws on access to
         personal information may differ from Canada&rsquo;s.
       </p>
       <p>
-        We keep correspondence and booking details for as long as needed to
+        We keep correspondence for as long as needed to
         serve you, and you can ask us to delete them at any time.
       </p>
 

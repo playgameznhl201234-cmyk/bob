@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import SubPage from "@/components/SubPage";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
-import { bookHref } from "@/lib/config";
 import { GOALS, NOT_MEDICAL } from "@/lib/goals";
 
 export const dynamicParams = false;
@@ -66,7 +65,7 @@ export default async function GoalPage({ params }: Props) {
             A 30-minute session in person. Diana asks about your goals, watches how you move, and
             outlines your first four weeks, whether or not you train with her.
           </p>
-          <Button href={bookHref("visit")} size="lg" className="mt-5 w-full sm:w-auto">
+          <Button href="/#contact" size="lg" className="mt-5 w-full sm:w-auto">
             Book a free 30-min session
           </Button>
         </div>

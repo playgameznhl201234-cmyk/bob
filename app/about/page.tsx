@@ -5,7 +5,6 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import BrandName from "@/components/BrandName";
 import TrainerBadge from "@/components/TrainerBadge";
-import { bookHref } from "@/lib/config";
 import { NOT_MEDICAL } from "@/lib/goals";
 
 export const metadata: Metadata = {
@@ -39,7 +38,7 @@ export default function AboutPage() {
               of the most powerful ways to feel better, grow stronger, and trust your body again.
             </p>
           </div>
-          <Button href={bookHref("visit")} size="lg" className="mt-8 w-full sm:w-auto">
+          <Button href="/#contact" size="lg" className="mt-8 w-full sm:w-auto">
             Book a free 30-min session
           </Button>
         </div>

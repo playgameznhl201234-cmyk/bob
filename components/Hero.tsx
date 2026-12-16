@@ -2,7 +2,6 @@ import Link from "next/link";
 import ProgressSlider from "./ProgressSlider";
 import RotatingWord from "./RotatingWord";
 import Button, { Arrow } from "./ui/Button";
-import { bookHref } from "@/lib/config";
 
 export default function Hero() {
   return (
@@ -20,7 +19,7 @@ export default function Hero() {
             minutes are free.
           </p>
           <div className="mt-7 flex flex-col items-center gap-x-6 gap-y-2 sm:flex-row sm:justify-center lg:justify-start">
-            <Button id="hero-book" href={bookHref("hero")} size="lg" className="w-full sm:w-auto">
+            <Button id="hero-book" href="/#contact" size="lg" className="w-full sm:w-auto">
               Book a free 30-min session
             </Button>
             <Link href="/about" className="group inline-flex min-h-11 items-center gap-2 font-semibold text-brand">

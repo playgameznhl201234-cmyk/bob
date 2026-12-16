@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Button from "./ui/Button";
-import { bookHref } from "@/lib/config";
 
 const NAV_LINKS = [
   { href: "/#home", label: "Home" },
@@ -81,7 +80,7 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Button href={bookHref("nav")} size="sm">
+          <Button href="/#contact" size="sm">
             Book a free session
           </Button>
         </nav>
@@ -133,7 +132,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Button href={bookHref("nav")} size="lg" className="my-5 w-full" onClick={() => setOpen(false)}>
+          <Button href="/#contact" size="lg" className="my-5 w-full" onClick={() => setOpen(false)}>
             Book a free 30-min session
           </Button>
         </div>

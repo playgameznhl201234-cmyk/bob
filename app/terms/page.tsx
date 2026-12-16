@@ -13,7 +13,7 @@ export const metadata: Metadata = {
    before relying on them. */
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms &amp; conditions" updated="December 11, 2026">
+    <LegalPage title="Terms &amp; conditions" updated="December 16, 2026">
       <p>
         By using this website, you agree to these terms. If you don&rsquo;t agree,
         please don&rsquo;t use the site. &ldquo;We&rdquo;, &ldquo;us&rdquo;, and &ldquo;our&rdquo; refer to{" "}
@@ -41,18 +41,14 @@ export default function TermsPage() {
 
       <h2>Booking and services</h2>
       <p>
-        Submitting the contact form or booking a free session requests a
+        Submitting the contact form requests a
         session; it does not by itself create a coaching agreement.
         Training services, scheduling, and payment terms are agreed separately
         before coaching begins.
       </p>
 
-      <h2>Online booking</h2>
+      <h2>The free session</h2>
       <p>
-        Times shown on the booking page are offered in the studio&rsquo;s local time. Please
-        give accurate details. If you book for a young person, you confirm that
-        you are their parent or legal guardian. We may cancel or change a time
-        if something comes up and will let you know using the details you gave.
         The free session is not medical care, and Diana does not diagnose or
         treat injuries.
       </p>
@@ -60,8 +56,8 @@ export default function TermsPage() {
       <h2>Acceptable use</h2>
       <p>
         Please don&rsquo;t misuse this website: no attempts to break, overload or
-        gain unauthorized access to it or its booking system, no automated
-        booking or form submissions, and no false or misleading information.
+        gain unauthorized access to it no automated
+        form submissions, and no false or misleading information.
       </p>
 
       <h2>Intellectual property</h2>

@@ -65,21 +65,6 @@ fallback until you add the keys.
 The moment both keys are set, the form swaps the slide check for the real
 reCAPTCHA widget, verified at [`app/api/contact`](app/api/contact/route.ts).
 
-## Set up direct booking (Google Calendar + Zoom)
-
-Let clients pick a consultation slot themselves:
-
-1. Sign in to [Google Calendar](https://calendar.google.com) as
-   painfreediana@gmail.com → **Create → Appointment schedule**.
-2. Name it "Free consultation (30 min)", set the weekly availability.
-3. For Zoom: paste Diana's personal Zoom meeting room link into the
-   schedule's **Location** field (free Gmail accounts otherwise default to
-   Google Meet, which also works fine).
-4. Open the schedule → **Share → Open booking page**, copy the link.
-5. Paste it as `bookingUrl` in [`lib/config.ts`](lib/config.ts) — a
-   "book your consultation time directly" link appears under the contact
-   form automatically.
-
 ## Legal pages
 
 `/privacy` and `/terms` are drafted to match how the site actually works
@@ -154,7 +139,7 @@ Everyday content lives here:
 
 | What | Where |
 | --- | --- |
-| Contact email (delivery only — never shown on the site), socials, booking URL | `lib/config.ts` |
+| Contact email (delivery only — never shown on the site), socials | `lib/config.ts` |
 | Testimonials | `components/Testimonials.tsx` |
 | Before/after photos + caption | `components/Results.tsx` + `public/images/` |
 | Instagram video links | `INSTAGRAM_VIDEOS` in `components/Results.tsx` |

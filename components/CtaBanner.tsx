@@ -1,6 +1,5 @@
 import Reveal from "./Reveal";
 import Button from "./ui/Button";
-import { bookHref } from "@/lib/config";
 
 export default function CtaBanner() {
   return (
@@ -16,7 +15,7 @@ export default function CtaBanner() {
           <p className="mx-auto mt-3 max-w-xl text-balance text-lead text-white/90">
             Meet Diana, talk about what you&rsquo;d like to do, and see if it feels right.
           </p>
-          <Button href={bookHref("banner")} variant="onBrand" size="lg" className="mt-8">
+          <Button href="/#contact" variant="onBrand" size="lg" className="mt-8">
             Book a free 30-min session
           </Button>
         </Reveal>

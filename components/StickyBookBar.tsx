@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Button from "./ui/Button";
-import { bookHref } from "@/lib/config";
 
 /**
  * Phone and tablet booking button at the bottom of the screen. It appears once the hero's own
@@ -30,7 +29,7 @@ export default function StickyBookBar() {
       }`}
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
-      <Button href={bookHref("sticky")} className="w-full">
+      <Button href="/#contact" className="w-full">
         Book a free 30-min session
       </Button>
     </aside>
