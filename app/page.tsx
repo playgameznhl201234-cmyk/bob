@@ -2,7 +2,6 @@ import Hero from "@/components/Hero";
 import GoalCards from "@/components/GoalCards";
 import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
-import Results from "@/components/Results";
 import HowItWorks from "@/components/HowItWorks";
 import StudioGallery from "@/components/StudioGallery";
 import CtaBanner from "@/components/CtaBanner";
@@ -59,8 +58,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Results />
-        <Section id="goals" labelledBy="goals-heading">
+        <Section id="goals" labelledBy="goals-heading" className="border-t border-line">
           <SectionHeading id="goals-heading" title="What do you want to get back to?" />
           <GoalCards heading="h3" />
         </Section>

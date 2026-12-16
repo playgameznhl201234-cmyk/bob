@@ -25,11 +25,8 @@ export const siteConfig = {
   // Go-live switch: set NEXT_PUBLIC_BOOKING_URL (the dashboard's /book page) at build time.
   // Left unset, every booking button falls back to the contact form.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
-  heroPhoto: {
-    src: "/images/hero-studio.webp",
-    alt: "Diana’s training studio: a squat rack with rings and a bench, under the Pain Free Diana sign",
-  },
   studioPhotos: [
+    { src: "/images/studio-sign.webp", caption: "The squat rack, with rings, cables and a bench" },
     { src: "/images/studio-cardio.webp", caption: "Dumbbells, an air bike and treadmills" },
     { src: "/images/studio-floor.webp", caption: "Open floor for moving, stretching and learning" },
   ],

@@ -1,14 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
+import ProgressSlider from "./ProgressSlider";
 import RotatingWord from "./RotatingWord";
 import Button, { Arrow } from "./ui/Button";
-import { bookHref, siteConfig } from "@/lib/config";
+import { bookHref } from "@/lib/config";
 
 export default function Hero() {
-  const photo = siteConfig.heroPhoto;
   return (
     <section id="home" aria-labelledby="hero-heading">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pb-20 lg:pt-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:pb-20 lg:pt-14">
         <div className="text-center lg:text-left">
           <p className="text-sm font-bold uppercase tracking-widest text-teal-ink">Personal training in Saskatoon</p>
           <h1 id="hero-heading" className="mt-4 font-heading text-display text-brand">
@@ -30,17 +29,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-line bg-cream-deep shadow-float">
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="(min-width: 1152px) 580px, (min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        <ProgressSlider />
       </div>
     </section>
   );
